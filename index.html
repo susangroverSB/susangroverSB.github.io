@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Susan Grover&#39;s Accounting Cups</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Susan Grover teaches managerial accounting and corporate finance at UC Santa Barbara as a season: 22 in-class team games, a real company every week, and case studies on companies students choose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,6 +117,13 @@ ol.co span{font-size:15.5px;color:var(--mute)}
 .cta a{overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--sea);color:#fff;text-decoration:none;font-weight:600}
 .btn:hover,.btn:focus-visible{background:var(--deep)}
+.bio{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px 40px;align-items:start;margin-top:28px}
+.bio img{width:200px;height:200px;border-radius:16px;object-fit:cover;border:1px solid var(--line);background:var(--blTint)}
+.bio .k{font-size:15px;color:var(--mute);margin-bottom:8px}
+.bio p+p{margin-top:14px}
+.bio .txt>p:not(.k){font-size:18px;max-width:68ch}
+.bio .btn{margin-top:22px}
+@media(max-width:600px){.bio{grid-template-columns:minmax(0,1fr)}.bio img{width:160px;height:160px}}
 footer{background:var(--sea);color:#cfdcf0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
@@ -127,7 +134,7 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Susan Grover · UCSB</b><a href="#idea">The idea</a><a href="#games">Games</a><a href="#companies">Company of the week</a><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a></div></nav>
+<nav><div class="wrap"><b>Susan Grover · UCSB</b><a href="#idea">The idea</a><a href="#games">Games</a><a href="#companies">Company of the week</a><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#bio">Bio</a></div></nav>
 
 <header class="hero band">
   <div class="wrap">
@@ -258,6 +265,21 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
       <div><b>Talks and workshops</b><span>A session on running a Cup, for a department or a teaching conference.</span></div>
     </div>
     <div class="cta"><p>To ask for materials or invite a session, email Susan Grover at <a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a>.</p><a class="btn" href="https://econ.ucsb.edu/people/lecturers/susan-grover">UCSB faculty profile</a></div>
+  </div>
+</section>
+
+<section class="band" id="bio">
+  <div class="wrap">
+    <h2>About Susan Grover</h2>
+    <div class="bio">
+      <img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="Photo of Susan Grover" width="200" height="200" loading="lazy">
+      <div class="txt">
+        <p class="k">Lecturer, Department of Economics, UC Santa Barbara</p>
+        <p>Susan graduated Cum Laude and Phi Beta Kappa from the University of California, Santa Barbara, where she majored in Economics and Art History. She began her finance career as an analyst for Migros Bank, in Lugano, Switzerland. She worked as an auditor, in both Los Angeles and Milan, Italy, for Deloitte, where she earned her CPA. She left Deloitte to be the Country Controller for JP Morgan, Italy.</p>
+        <p>Susan returned to the U.S. to help High Net Worth Family Offices manage their investment portfolios. One of the Family Offices won Family Office of the year, granted by Institutional Investor. She also facilitated the sale of Mt. Eden Investment Advisors to Evercore Wealth Management. Her latest position was Director of Finance for SunFunder, an Impact Investment Fund, that financed Solar Projects in Africa and Asia.</p>
+        <a class="btn" href="https://econ.ucsb.edu/people/lecturers/susan-grover">Full UCSB faculty profile</a>
+      </div>
+    </div>
   </div>
 </section>
 
