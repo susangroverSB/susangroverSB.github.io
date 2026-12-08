@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Susan Grover&#39;s Accounting Cups</title>
+<meta name="description" content="Susan Grover teaches managerial accounting and corporate finance at UC Santa Barbara as a season: 22 in-class team games, a real company every week, and case studies on companies students choose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1726,#edf2f8);--mute:light-dark(#4a5568,#a9b4c4);--line:light-dark(#dde3ec,#243149);--sea:#0d3266;--deep:#08224a;--surf:#ff6a2b;--sky:#5cb4ff;--orTint:light-dark(#fff2ea,#24170f);--blTint:light-dark(#ebf4ff,#0f1d33);--card:light-dark(#ffffff,#121c2f);--orInk:light-dark(#c2410c,#ff9a66);--blInk:light-dark(#0d4fa3,#8fcbff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-top:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+nav b{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--sea);color:#fff;padding-bottom:28px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,92px)}
+.hero h1 .a{color:var(--surf)}
+.hero h1 .b{color:var(--sky)}
+.hero .lede{color:#cfdcf0;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff40}
+.stats div{padding:14px 8px 0 0}
+.stats strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,5vw,60px);line-height:1}
+.stats span{font-size:14px;color:#cfdcf0}
+.fig{position:relative;height:clamp(230px,30vw,330px);margin-top:26px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dot{cursor:pointer;outline:none}
+.dot circle.ring{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.dot.on circle.ring,.dot:focus-visible circle.ring{opacity:1}
+.legend{display:flex;justify-content:space-between;gap:16px;font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-top:6px}
+.legend .r{text-align:right;color:var(--sky)}
+.legend .l{color:var(--surf)}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:12px 14px;margin-top:14px}
+.cap p{font-size:16px;color:#e6eef9}
+.cap strong{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:#fff;display:block;line-height:1.1}
+.cap button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.cap button:hover,.cap button:focus-visible{background:#ffffff26}
+.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
+.idea div{border-top:4px solid var(--ink);padding-top:12px}
+.idea h3{margin-bottom:6px}
+.idea p{color:var(--mute);font-size:16px}
+.cup{padding-bottom:8px}
+.or{background:var(--orTint)}
+.bl{background:var(--blTint)}
+.cuphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.tag{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600}
+.or .tag{color:var(--orInk)}
+.bl .tag{color:var(--blInk)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start}
+.g .n{grid-row:span 3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:22px;color:#fff}
+.or .g .n{background:var(--surf)}
+.bl .g .n{background:var(--sea)}
+.g h3{font-size:23px}
+.g .c{font-size:14px;color:var(--mute)}
+.g p{font-size:15.5px;line-height:1.5}
+.g.fin{border-width:2px}
+.or .g.fin{border-color:var(--surf)}
+.bl .g.fin{border-color:var(--sea)}
+.cotw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:30px}
+.cotw h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.chip{width:14px;height:14px;border-radius:50%;flex:none}
+ol.co{list-style:none;margin:0;padding:0}
+ol.co li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--line)}
+ol.co .w{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--mute);padding-top:2px;white-space:nowrap}
+ol.co b{display:block;font-size:16px}
+ol.co span{font-size:15.5px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{padding-left:34px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--sea);box-shadow:inset 0 0 0 6px var(--sky)}
+.ticks b{display:block}
+.ticks span{color:var(--mute);font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3{margin-bottom:10px}
+.parts{display:grid;gap:12px}
+.part{border-left:4px solid var(--sky);padding:4px 0 4px 14px}
+.part b{display:block}
+.part span{font-size:15.5px;color:var(--mute)}
+.wb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.wb div{border-radius:10px;padding:10px;font-size:14px;line-height:1.35;color:#10151f}
+.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.lab{border-top:4px solid var(--surf);padding-top:10px}
+.lab b{display:block;font-size:17px}
+.lab span{font-size:15.5px;color:var(--mute)}
+.guests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.gu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.gu .k{font-size:14px;color:var(--mute);margin-bottom:6px}
+.gu h3{margin-bottom:8px}
+.gu p{font-size:16px}
+.pwc{background:var(--deep);color:#fff}
+.pwc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.pwc p{color:#d4e1f3;font-size:18px}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.share div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.share b{display:block;font-size:17px;margin-bottom:4px}
+.share span{font-size:15.5px;color:var(--mute)}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;background:var(--orTint);border-radius:16px;padding:22px}
+.cta p{font-size:18px;max-width:60ch}
+.cta a{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--sea);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover,.btn:focus-visible{background:var(--deep)}
+footer{background:var(--sea);color:#cfdcf0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
+@media(max-width:900px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}.guests,.labs,.share{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top,.cotw,.split,.pwc .wrap{grid-template-columns:minmax(0,1fr)}.cotw{gap:28px}}
+@media(max-width:600px){nav a{display:none}nav b{font-size:20px}.idea{grid-template-columns:minmax(0,1fr)}.legend{font-size:18px}.cap{grid-template-columns:minmax(0,1fr) auto auto}.cap .pv{order:2}.cap .nx{order:3}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.runner{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Susan Grover · UCSB</b><a href="#idea">The idea</a><a href="#games">Games</a><a href="#companies">Company of the week</a><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Managerial accounting, played as a season. <span class="a">Margin Cup</span>, then <span class="b">CFO Cup</span>.</h1>
+        <p class="lede">Susan Grover teaches managerial accounting, corporate finance and equity analysis in the Department of Economics at UC Santa Barbara. In Econ 137A and 137B, every week ends with a team game, a real company, and a scoreboard.</p>
+      </div>
+      <div class="stats">
+        <div><strong>22</strong><span>team games across two quarters</span></div>
+        <div><strong>20</strong><span>real companies of the week</span></div>
+        <div><strong>1</strong><span>company your team chooses</span></div>
+      </div>
+    </div>
+    <div class="fig" id="fig" aria-label="The season track: eleven Margin Cup games lead to eleven CFO Cup games"><svg id="trk" role="img"></svg></div>
+    <div class="legend"><span class="l">Margin Cup · Econ 137A</span><span class="r">CFO Cup · Econ 137B</span></div>
+    <div class="cap" aria-live="polite">
+      <button class="pv" id="pv" aria-label="Previous game">‹</button>
+      <div><strong id="capT">Food Truck Tycoon</strong><p id="capD">Pick a truck and a price</p></div>
+      <button class="nx" id="nx" aria-label="Next game">›</button>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="idea">
+  <div class="wrap">
+    <h2>Two cups, one path</h2>
+    <p class="lede">Students take 137A and then 137B, so by the second quarter they already know the format and can play harder. Each Cup runs all quarter: a short game ends most class days, a formula picks the winner, and the points add up.</p>
+    <div class="idea">
+      <div><h3>Everyone decides</h3><p>Each student writes an answer before the team talks. Nobody sits out a round.</p></div>
+      <div><h3>Real companies, simple numbers</h3><p>Small made-up firms keep the math clean. A real company each week carries the headlines.</p></div>
+      <div><h3>A season, not a quiz</h3><p>Top team earns 10 Cup points, last team 1. Finals count double, and teams track the standings every Friday.</p></div>
+      <div><h3>Everyone earns something</h3><p>Extra credit goes by team rank and attendance, so a mid-table team still plays hard to the last game.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cup or" id="games">
+  <div class="wrap">
+    <div class="cuphead"><h2>The Margin Cup</h2><span class="tag">Econ 137A · Managerial accounting</span></div>
+    <p class="lede">Students play the cost accountant and controller: price a job, close the month, pick which segment to keep and which project to fund.</p>
+    <div class="games" id="gA"></div>
+  </div>
+</section>
+
+<section class="band cup bl">
+  <div class="wrap">
+    <div class="cuphead"><h2>The CFO Cup</h2><span class="tag">Econ 137B · Performance, risk and corporate finance</span></div>
+    <p class="lede">Second quarter, bigger chair. Teams set budgets and bonuses, argue over transfer prices, price risk, trade options on paper and decide whether to hedge.</p>
+    <div class="games" id="gB"></div>
+  </div>
+</section>
+
+<section class="band" id="companies">
+  <div class="wrap">
+    <h2>A company of the week, and one big question</h2>
+    <p class="lede">Each week opens on Tuesday with a real company and a question worth arguing about. Students give a gut answer, learn the chapter, play the game, and on Thursday say whether they changed their mind. A Friday challenge on the same company earns a bonus Cup point.</p>
+    <div class="cotw">
+      <div><h3><span class="chip" style="background:var(--surf)"></span>137A, Margin Cup</h3><ol class="co" id="coA"></ol></div>
+      <div><h3><span class="chip" style="background:var(--sea);box-shadow:inset 0 0 0 3px var(--sky)"></span>137B, CFO Cup</h3><ol class="co" id="coB"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band bl" id="cases">
+  <div class="wrap">
+    <h2>Your company, your numbers</h2>
+    <p class="lede">In 137B each team picks a real public company it cares about and does the CFO's job on it, with figures from its own 10-K.</p>
+    <div class="split">
+      <ul class="ticks">
+        <li><b>Every team, different numbers</b><span>A scenario tab builds a unique budget, project, swap quote and exchange rate from each team's number, so no two workbooks match.</span></li>
+        <li><b>Graded by an autograder</b><span>It rebuilds each team's scenario and recomputes every answer from the team's own 10-K data, in seconds, for the whole class.</span></li>
+        <li><b>Formulas over answers</b><span>A correct formula earns full credit, a typed number half. One early mistake costs once, not in every cell after it.</span></li>
+        <li><b>Ends in front of the CFO</b><span>Teams finish with a one-page memo and a video briefing that leads with the recommendation.</span></li>
+      </ul>
+      <div class="panel">
+        <h3>Two parts, one company</h3>
+        <div class="parts">
+          <div class="part"><b>Part 1: How is it performing?</b><span>Margins and cash flow, a balanced scorecard and SWOT, a flexible budget and variances for one unit, segment ROI, residual income and EVA.</span></div>
+          <div class="part"><b>Part 2: What are its risks and how is it financed?</b><span>Cost of capital and debt capacity, an option on its stock and a real option on a project, an interest rate swap, and a euro exposure.</span></div>
+        </div>
+        <div class="wb" aria-label="How the workbook cells work">
+          <div style="background:#ffd9bf">Orange: 10-K data the team types</div>
+          <div style="background:#cfe6ff">Blue: the team's own scenario</div>
+          <div style="background:#fff1a8">Yellow: answers, as formulas</div>
+          <div style="background:#c9efd6">Green: checks that must read OK</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:44px">Spreadsheet labs in 137A</h3>
+    <div class="labs">
+      <div class="lab"><b>Tesla</b><span>A budgeting lab with a browser autograder students run on their own workbook.</span></div>
+      <div class="lab"><b>Starbucks Boardroom</b><span>Keep, drop or reshape: a relevant-costs lab set in the week Starbucks is company of the week.</span></div>
+      <div class="lab"><b>Chipotle Burrito Bets</b><span>Should a new restaurant get built? A capital budgeting lab with its own autograder.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="guests">
+  <div class="wrap">
+    <h2>People who do this for a living</h2>
+    <p class="lede">Guest days run as interviews. Teams send questions in advance, the class asks them, and the guest picks the best one, which earns a bonus Cup point.</p>
+    <div class="guests">
+      <div class="gu"><p class="k">Guest speaker, Winter 2027</p><h3>Tiffany Gantus</h3><p>Former Head of Compliance at Restoration Hardware (RH), on what a compliance chief watches and how the numbers reach the boardroom.</p></div>
+      <div class="gu"><p class="k">In the Transfer Price War Room</p><h3>A guest IRS auditor</h3><p>Divisions in two tax countries negotiate a price. Then a real auditor picks deals to check, and a price outside the arm's-length range costs points.</p></div>
+      <div class="gu"><p class="k">Every guest day</p><h3>Students ask the questions</h3><p>Each team submits two questions. The guest's favorite question wins, so students learn to ask well, not just answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pwc">
+  <div class="wrap">
+    <h2>AI case studies, in class</h2>
+    <p>With funding from PwC, these courses are building AI-based case studies that students work through during class: real companies, live data, and a team decision at the end.</p>
+  </div>
+</section>
+
+<section class="band" id="instructors">
+  <div class="wrap">
+    <h2>For other instructors</h2>
+    <p class="lede">Everything here was built to run in a normal 75-minute class with a TA and a spreadsheet. If you teach managerial accounting or corporate finance and want to try a Cup, the materials are yours to borrow.</p>
+    <div class="share">
+      <div><b>Game books</b><span>Run sheets for every game: timing, materials, scoring and debrief questions.</span></div>
+      <div><b>Scoreboards</b><span>One workbook per section ranks teams, totals Cup points and works out extra credit.</span></div>
+      <div><b>Printable cards and handouts</b><span>Job cards, fact cards, bid slips and one-page student handouts for each game.</span></div>
+      <div><b>Company of the week kits</b><span>Ten companies per course, each with a hook, a big question and a Friday challenge.</span></div>
+      <div><b>Own-company case</b><span>Student workbooks, instructions, an autograder and grading rubrics for the memo and video.</span></div>
+      <div><b>Talks and workshops</b><span>A session on running a Cup, for a department or a teaching conference.</span></div>
+    </div>
+    <div class="cta"><p>To ask for materials or invite a session, email Susan Grover at <a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a>.</p><a class="btn" href="https://econ.ucsb.edu/people/lecturers/susan-grover">UCSB faculty profile</a></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><b>Margin Cup · CFO Cup</b><span>Econ 137A and 137B, Department of Economics, UC Santa Barbara · <a href="https://econ.ucsb.edu/people/lecturers/susan-grover">Faculty profile</a> · susangrover@ucsb.edu</span></div></footer>
+
+<script>
+{
+const A=[
+["Bid Day","Ch 2 · Job-order costing","Cost three custom surfboard jobs and send sealed bids. Leave out overhead and you win the job and lose money."],
+["Cost Flow Race","Ch 3 · Cost flows","Each student keeps one T-account while a month of transactions is read aloud. First team to close the books right wins a bonus."],
+["24-Hour Factory","Ch 4 · Process costing","Cost a yogurt plant that never stops. Three shift reports, each one harder, each against the clock."],
+["Food Truck Tycoon","Ch 5 · Cost-volume-profit","Pick a truck and a taco price for three Friday nights. A die roll sets the weather. Operating leverage, felt."],
+["Keep or Kill","Ch 6 · Segment reporting","Three of four segments show a loss. Strip out allocated headquarters cost and decide which ones to close."],
+["Cost Detective","Ch 7 · Activity-based costing","Recost a print shop with ABC and find which product really loses money."],
+["Budget Relay","Ch 8 · Master budget","Build a quarterly budget as a relay, each student handing a schedule to the next."],
+["Cash Crunch","Ch 8 · Cash budget","Plan four months of borrowing, then face the real numbers."],
+["Special-Order Hotline","Ch 13 · Relevant costs","Five phone calls, five yes-or-no answers, using only the costs that change."],
+["Capital Draft","Ch 14 · Capital budgeting","Spend $600,000 across competing projects to earn the most NPV."],
+["Margin Cup Finals","Whole course","A final-exam-style team quiz for double points."]];
+const B=[
+["Strategy Day","Ch 12 · Scorecard and SWOT","Sort facts about Nike, Chipotle, Lululemon and Nintendo into a SWOT, then build a bank scorecard without falling into its traps."],
+["Paper Airplane Factory","Ch 9 · Flexible budgets","Build paper planes against a budget, then explain every variance."],
+["Sandbagging","Ch 10 · Budgets and incentives","Set sales targets when your own bonus depends on hitting them."],
+["ROI Trap Draft","Ch 11 · ROI and residual income","Run Disney's parks and pick which projects to fund when managers are paid on ROI."],
+["Transfer Price War Room","Ch 11 · Transfer pricing","Negotiate a price between divisions in two tax countries. An IRS auditor checks it."],
+["Deal or No Deal","Risk and return","Take the banker's sure offer or keep the risk."],
+["Beta Bounty","Ross 11 · Beta and CAPM","Guess how risky famous stocks are, then price them with CAPM."],
+["Sequel Rights Auction","Ross 22 · Real options","Bid on the right, not the duty, to make a movie sequel."],
+["Options Trading Challenge","Options strategies","Pick the option position that earns the most in three rounds of paper trading."],
+["Hedge or Bet","Ross 31 · Currency risk","Protect your company's euro sales, or gamble on them."],
+["CFO Cup Finals","Whole course","A final-exam-style team quiz for double points."]];
+const CA=[["Boeing","Boeing has $745 billion of planes on order and still lost money last quarter. How do you price a job before you know what it will cost?"],
+["Tesla","Tesla delivered about 22,000 more cars than it built last quarter. Where did those cars come from, and when did their cost hit the income statement?"],
+["TSMC","TSMC's fabs never stop, so at quarter end millions of chips are half made. What is a half-made chip worth?"],
+["Netflix","Netflix's revenue grew 12% but its operating income grew 37%. How can profit grow three times faster than sales?"],
+["Amazon","AWS is under a quarter of Amazon's sales but almost two thirds of its operating profit. Should Amazon keep its store?"],
+["UPS","Why would UPS shrink the business of its biggest customer, Amazon, on purpose?"],
+["NVIDIA","NVIDIA told investors to expect $130 billion next quarter. If you were its CFO, how would you build that number?"],
+["Starbucks","Starbucks closed about 250 cafés while sales were rising. How do you pick which stores to close?"],
+["Apple","Apple spent years designing its own modem instead of buying Qualcomm's. When does making beat buying?"],
+["Chipotle","Chipotle opens about 350 restaurants a year. What does a new Chipotlane have to earn to be worth building?"]];
+const CB=[["Nike","Sales are shrinking while costs get cut. Which four numbers would tell you the comeback is working before profit shows it?"],
+["Spotify","When Spotify adds 10 million subscribers, which costs grow with them and which stay put?"],
+["Disney","If Disney's CEO were paid on ROI, which of its park and cruise projects would get turned down?"],
+["Apple","Where should an iPhone's profit be taxed: where it is designed, built or sold?"],
+["RH","Tariff refunds boosted RH's profit. Should managers get bonus credit for something they didn't control?"],
+["Berkshire Hathaway","Berkshire holds about $357 billion in cash. Is that the safest choice or the riskiest?"],
+["NVIDIA","Should NVIDIA's investors demand a higher return than Coca-Cola's, and why?"],
+["Southwest Airlines","Southwest hedged jet fuel for decades, then quit. Is a hedge a cost or insurance?"],
+["Netflix","More than half of Netflix's revenue is in other currencies. If the dollar jumps 10%, what happens?"],
+["Airbus","Airbus has locked in about $74 billion of dollar sales years ahead. Should a CFO ever stop hedging?"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(g,i,n)=>`<article class="g${i===n-1?" fin":""}"><span class="n">${i===n-1?"F":i+1}</span><h3>${esc(g[0])}</h3><span class="c">${esc(g[1])}</span><p>${esc(g[2])}</p></article>`;
+document.getElementById("gA").innerHTML=A.map((g,i)=>card(g,i,A.length)).join("");
+document.getElementById("gB").innerHTML=B.map((g,i)=>card(g,i,B.length)).join("");
+const row=(c,i)=>`<li><span class="w">Wk ${i+1}</span><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`;
+document.getElementById("coA").innerHTML=CA.map(row).join("");
+document.getElementById("coB").innerHTML=CB.map(row).join("");
+
+const all=A.map((g,i)=>({cup:"Margin Cup",n:i,g})).concat(B.map((g,i)=>({cup:"CFO Cup",n:i,g})));
+let sel=3;
+const s=document.getElementById("trk"),fig=document.getElementById("fig");
+const capT=document.getElementById("capT"),capD=document.getElementById("capD");
+const trophy=(x,y,h,c,lt)=>{const w=h*.62;return `<g transform="translate(${x},${y})">
+<ellipse cx="0" cy="${h*.02}" rx="${w*.62}" ry="${h*.05}" fill="#000" opacity=".22"/>
+<rect x="${-w*.38}" y="${-h*.16}" width="${w*.76}" height="${h*.16}" rx="${h*.02}" fill="#0a1a33"/>
+<rect x="${-w*.38}" y="${-h*.16}" width="${w*.76}" height="${h*.035}" fill="#ffffff" opacity=".18"/>
+<rect x="${-w*.07}" y="${-h*.36}" width="${w*.14}" height="${h*.21}" fill="${c}"/>
+<path d="M${-w*.24} ${-h*.15} L${w*.24} ${-h*.15} L${w*.16} ${-h*.22} L${-w*.16} ${-h*.22}Z" fill="${c}"/>
+<path d="M${-w*.5} ${-h*.98} Q${-w*.82} ${-h*.98} ${-w*.78} ${-h*.78} Q${-w*.74} ${-h*.6} ${-w*.34} ${-h*.56}" fill="none" stroke="${c}" stroke-width="${h*.045}"/>
+<path d="M${w*.5} ${-h*.98} Q${w*.82} ${-h*.98} ${w*.78} ${-h*.78} Q${w*.74} ${-h*.6} ${w*.34} ${-h*.56}" fill="none" stroke="${c}" stroke-width="${h*.045}"/>
+<path d="M${-w*.5} ${-h}L${w*.5} ${-h}Q${w*.48} ${-h*.42} 0 ${-h*.36}Q${-w*.48} ${-h*.42} ${-w*.5} ${-h}Z" fill="${c}"/>
+<path d="M${w*.08} ${-h}L${w*.5} ${-h}Q${w*.48} ${-h*.42} 0 ${-h*.36}Q${w*.3} ${-h*.5} ${w*.08} ${-h}Z" fill="#000" opacity=".16"/>
+<path d="M${-w*.36} ${-h*.94}Q${-w*.34} ${-h*.6} ${-w*.12} ${-h*.5}" fill="none" stroke="${lt}" stroke-width="${h*.03}" stroke-linecap="round" opacity=".85"/>
+<rect x="${-w*.5}" y="${-h*1.02}" width="${w}" height="${h*.05}" rx="${h*.02}" fill="${lt}" opacity=".9"/></g>`};
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,small=W<520;
+ const th=Math.min(H*.62,small?96:150),pad=th*.55+6,x0=pad*1.15,x1=W-pad*1.15,base=H-10;
+ const top=H*.18,bot=H*.86,mid=(top+bot)/2,amp=(bot-top)/2-8,N=all.length;
+ const P=t=>{const x=x0+(x1-x0)*t;return [x,mid+amp*Math.sin(t*Math.PI*3+Math.PI/2)*(.35+.65*Math.sin(t*Math.PI))]};
+ let d="";for(let k=0;k<=120;k++){const [x,y]=P(k/120);d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+ const r=small?7:Math.max(11,Math.min(16,(x1-x0)/N*.32));
+ let out=`<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ff6a2b"/><stop offset=".5" stop-color="#ffb08a"/><stop offset=".52" stop-color="#8fcbff"/><stop offset="1" stop-color="#5cb4ff"/></linearGradient></defs>`;
+ out+=`<path d="${d}" fill="none" stroke="#ffffff1f" stroke-width="${r*2+10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#tg)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+ const hx=(x0+x1)/2;out+=`<line x1="${hx}" y1="${top-14}" x2="${hx}" y2="${bot+14}" stroke="#ffffff33" stroke-width="1"/>`;
+ out+=trophy(pad*.62,base,th,"#ff6a2b","#ffd1b8")+trophy(W-pad*.62,base,th,"#5cb4ff","#d9efff");
+ all.forEach((o,i)=>{const t=(i+.5)/N,[x,y]=P(t),fin=o.n===10,c=o.cup==="Margin Cup"?"#ff6a2b":"#5cb4ff";
+  out+=`<g class="dot${i===sel?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(o.cup+" game "+(o.n+1)+": "+o.g[0])}"><circle class="ring" cx="${x}" cy="${y}" r="${r+5}"/><circle cx="${x}" cy="${y}" r="${fin?r+2:r}" fill="${fin?"#fff":c}" stroke="${fin?c:"#0d3266"}" stroke-width="${fin?4:2}"/>${small?"":`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="${fin?"#0d3266":"#0a1a33"}" pointer-events="none">${fin?"F":o.n+1}</text>`}</g>`});
+ out+=`<circle class="runner" r="5" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+ s.innerHTML=out};
+const show=()=>{const o=all[sel];capT.textContent=`${o.cup} · ${o.n===10?"Finals":"Game "+(o.n+1)}: ${o.g[0]}`;capD.textContent=o.g[2];s.querySelectorAll(".dot").forEach(e=>e.classList.toggle("on",+e.dataset.i===sel))};
+const pick=i=>{sel=(i+all.length)%all.length;show()};
+s.addEventListener("click",e=>{const g=e.target.closest(".dot");if(g)pick(+g.dataset.i)});
+s.addEventListener("keydown",e=>{const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.i)}});
+document.getElementById("pv").addEventListener("click",()=>pick(sel-1));
+document.getElementById("nx").addEventListener("click",()=>pick(sel+1));
+const ro=new ResizeObserver(()=>{draw();show()});ro.observe(fig);
+draw();show();
+}
+</script>
+</body>
+</html>
