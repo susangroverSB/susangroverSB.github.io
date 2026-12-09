@@ -8,147 +8,187 @@
 <meta name="description" content="Susan Grover teaches managerial accounting and corporate finance at UC Santa Barbara as a season: 22 in-class team games, a real company every week, and case studies on companies students choose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1726,#edf2f8);--mute:light-dark(#4a5568,#a9b4c4);--line:light-dark(#dde3ec,#243149);--sea:#0d3266;--deep:#08224a;--surf:#ff6a2b;--sky:#5cb4ff;--orTint:light-dark(#fff2ea,#24170f);--blTint:light-dark(#ebf4ff,#0f1d33);--card:light-dark(#ffffff,#121c2f);--orInk:light-dark(#c2410c,#ff9a66);--blInk:light-dark(#0d4fa3,#8fcbff)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#1b1f27;--mute:#545d6b;--line:#d6dae1;--panel:#f3f4f6;--navy:#0d3266;--deep:#0a1f3d;--orange:#ff6a2b;--orInk:#b83a0a;--sky:#5cb4ff;--orTint:#fff1e8;--blTint:#ebf4ff;--block:#ffb48a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,52px)}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,44px)}
 h3{font-size:24px}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-top:14px}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-nav b{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-right:auto}
-nav a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
-nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
-.hero{background:var(--sea);color:#fff;padding-bottom:28px}
-.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
-.hero h1{font-size:clamp(46px,7.4vw,92px)}
-.hero h1 .a{color:var(--surf)}
-.hero h1 .b{color:var(--sky)}
-.hero .lede{color:#cfdcf0;font-size:19px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff40}
-.stats div{padding:14px 8px 0 0}
-.stats strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,5vw,60px);line-height:1}
-.stats span{font-size:14px;color:#cfdcf0}
-.fig{position:relative;height:clamp(230px,30vw,330px);margin-top:26px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dot{cursor:pointer;outline:none}
-.dot circle.ring{fill:none;stroke:#fff;stroke-width:3;opacity:0}
-.dot.on circle.ring,.dot:focus-visible circle.ring{opacity:1}
-.legend{display:flex;justify-content:space-between;gap:16px;font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-top:6px}
-.legend .r{text-align:right;color:var(--sky)}
-.legend .l{color:var(--surf)}
-.cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:12px 14px;margin-top:14px}
-.cap p{font-size:16px;color:#e6eef9}
-.cap strong{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:#fff;display:block;line-height:1.1}
-.cap button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff59;background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.cap button:hover,.cap button:focus-visible{background:#ffffff26}
-.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:30px}
-.idea div{border-top:4px solid var(--ink);padding-top:12px}
-.idea h3{margin-bottom:6px}
-.idea p{color:var(--mute);font-size:16px}
-.cup{padding-bottom:8px}
-.or{background:var(--orTint)}
-.bl{background:var(--blTint)}
-.cuphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-.tag{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600}
-.or .tag{color:var(--orInk)}
-.bl .tag{color:var(--blInk)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start}
-.g .n{grid-row:span 3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:22px;color:#fff}
-.or .g .n{background:var(--surf)}
-.bl .g .n{background:var(--sea)}
-.g h3{font-size:23px}
-.g .c{font-size:14px;color:var(--mute)}
-.g p{font-size:15.5px;line-height:1.5}
-.g.fin{border-width:2px}
-.or .g.fin{border-color:var(--surf)}
-.bl .g.fin{border-color:var(--sea)}
-.cotw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:30px}
-.cotw h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.chip{width:14px;height:14px;border-radius:50%;flex:none}
-ol.co{list-style:none;margin:0;padding:0}
-ol.co li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--line)}
-ol.co .w{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--mute);padding-top:2px;white-space:nowrap}
-ol.co b{display:block;font-size:16px}
-ol.co span{font-size:15.5px;color:var(--mute)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
-.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.ticks li{padding-left:34px;position:relative}
-.ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--sea);box-shadow:inset 0 0 0 6px var(--sky)}
-.ticks b{display:block}
-.ticks span{color:var(--mute);font-size:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.panel h3{margin-bottom:10px}
-.parts{display:grid;gap:12px}
-.part{border-left:4px solid var(--sky);padding:4px 0 4px 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sec{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(48px,6vw,84px)}
+.grey{background:var(--panel)}
+.lede{font-size:20px;color:var(--mute);max-width:64ch;margin-top:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--orange)}
+.top .wrap{display:flex;align-items:center;gap:8px 28px;min-height:84px}
+.mark{text-decoration:none;display:flex;align-items:center;gap:12px;margin-right:auto;flex:none}
+.mark .sq{width:44px;height:44px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Source Serif 4",serif;font-size:21px;letter-spacing:.02em}
+.mark b{display:block;font-family:"Source Serif 4",serif;font-weight:600;font-size:23px;line-height:1.05;color:var(--navy)}
+.mark small{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+.links{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{border-bottom-color:var(--orange)}
+
+/* name band */
+.band{background:var(--deep);color:#fff;padding-top:34px;padding-bottom:52px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:15px;color:#d9e2ef;list-style:none;margin:0 0 18px;padding:0}
+.crumbs li+li::before{content:"›";color:var(--orange);margin-right:10px;font-weight:600}
+.crumbs li:last-child{color:#fff;font-weight:600}
+.band h1{font-size:clamp(44px,6vw,68px)}
+.band .role{margin-top:12px;font-size:19px;color:#d9e2ef}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.intro h2 em{font-style:normal;color:var(--orInk)}
+.intro h2 i{font-style:normal;color:var(--navy);text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:4px;text-underline-offset:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stats div{border-top:3px solid var(--orange);padding-top:10px}
+.stats strong{display:block;font-family:"Source Serif 4",serif;font-weight:400;font-size:46px;line-height:1;color:var(--navy)}
+.stats span{font-size:15px;color:var(--mute);line-height:1.35;display:block;margin-top:6px}
+
+/* search */
+.find{margin-top:48px}
+.search{display:flex;align-items:center;border:1px solid #9aa3b0;background:#fff;min-height:64px;padding:0 18px}
+.search input{flex:1;border:0;outline:none;font:inherit;font-size:18px;color:var(--ink);background:transparent;min-height:60px}
+.search input::placeholder{color:#7a8391}
+.search:focus-within{outline:2px solid var(--navy);outline-offset:2px}
+.search svg{flex:none}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
+.filters p{width:100%;font-size:17px}
+.sel{position:relative}
+.sel select{appearance:none;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #9aa3b0;border-radius:0;min-height:44px;padding:0 48px 0 16px;cursor:pointer;min-width:260px}
+.sel::after{content:"";position:absolute;right:18px;top:13px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.sel select:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.clear{font:inherit;font-size:16px;background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;padding:8px 0}
+.count{margin-top:40px;font-size:18px}
+
+/* picture cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit}
+.card .pic{aspect-ratio:16/10;overflow:hidden;background:var(--blTint)}
+.card .pic svg,.card .pic img{display:block;width:100%;height:100%}
+.card .body{padding:14px 16px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .k{font-size:14px;color:var(--mute)}
+.card h3{font-size:24px;line-height:1.2}
+.card p{font-size:16.5px;line-height:1.5;color:var(--ink)}
+a.card:hover h3,a.card:focus-visible h3{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+a.card:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.empty{margin-top:20px;padding:28px;border:1px dashed var(--line);color:var(--mute)}
+
+/* sections */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px}
+.head .tag{font-size:18px;font-weight:600;color:var(--mute)}
+.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}
+.idea div{border-top:3px solid var(--orange);padding-top:14px}
+.idea h3{margin-bottom:8px}
+.idea p{color:var(--mute);font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-top:30px}
+.tabs button{font:inherit;font-size:18px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;margin-bottom:-1px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
+.tabs button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:32px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.ticks li{padding-left:22px;border-left:3px solid var(--sky)}
+.ticks b{display:block;font-size:19px}
+.ticks span{color:var(--mute);font-size:17px}
+.panel{background:#fff;border:1px solid var(--line);padding:26px}
+.panel h3{margin-bottom:14px}
+.parts{display:grid;gap:14px}
+.part{border-left:3px solid var(--orange);padding:2px 0 2px 16px}
 .part b{display:block}
-.part span{font-size:15.5px;color:var(--mute)}
-.wb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
-.wb div{border-radius:10px;padding:10px;font-size:14px;line-height:1.35;color:#10151f}
-.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-.lab{border-top:4px solid var(--surf);padding-top:10px}
-.lab b{display:block;font-size:17px}
-.lab span{font-size:15.5px;color:var(--mute)}
-.guests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.gu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.gu .k{font-size:14px;color:var(--mute);margin-bottom:6px}
-.gu h3{margin-bottom:8px}
-.gu p{font-size:16px}
-.pwc{background:var(--deep);color:#fff}
-.pwc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
-.pwc p{color:#d4e1f3;font-size:18px}
-.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.share div{border:1px solid var(--line);border-radius:14px;padding:16px}
-.share b{display:block;font-size:17px;margin-bottom:4px}
-.share span{font-size:15.5px;color:var(--mute)}
-.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;background:var(--orTint);border-radius:16px;padding:22px}
-.cta p{font-size:18px;max-width:60ch}
+.part span{font-size:16.5px;color:var(--mute)}
+.wb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.wb div{padding:10px;font-size:15px;line-height:1.35;color:#10151f}
+.sub{margin-top:56px}
+.ai{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:start;border-left:4px solid var(--orange);padding:6px 0 6px 28px}
+.ai .q{font-family:"Source Serif 4",serif;font-size:96px;line-height:.8;color:var(--orange)}
+.ai p{font-size:21px;max-width:60ch;margin-top:12px}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.share div{border:1px solid var(--line);border-top:3px solid var(--navy);padding:18px}
+.share b{display:block;font-family:"Source Serif 4",serif;font-weight:400;font-size:22px;margin-bottom:6px}
+.share span{font-size:16.5px;color:var(--mute)}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;background:var(--panel);padding:24px}
+.cta p{font-size:19px;max-width:60ch}
 .cta a{overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--sea);color:#fff;text-decoration:none;font-weight:600}
-.btn:hover,.btn:focus-visible{background:var(--deep)}
-.bio{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px 40px;align-items:start;margin-top:28px}
-.bio img{width:200px;height:200px;border-radius:16px;object-fit:cover;border:1px solid var(--line);background:var(--blTint)}
-.bio .k{font-size:15px;color:var(--mute);margin-bottom:8px}
-.bio p+p{margin-top:14px}
-.bio .txt>p:not(.k){font-size:18px;max-width:68ch}
-.bio .btn{margin-top:22px}
-.open{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);max-width:72ch}
-.open h2{font-size:clamp(30px,3.6vw,40px)}
-.open h3{margin:26px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;font-weight:600}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
+
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;margin-top:34px}
+.blk{background:var(--block);padding:clamp(26px,4vw,48px);grid-row:1/3;grid-column:1/2;position:relative;z-index:1;margin-right:-60px}
+.blk h3{font-size:clamp(28px,3vw,34px);margin-bottom:12px}
+.blk .k{font-size:17px;margin-bottom:16px}
+.blk p+p{margin-top:16px}
+.blk p:not(.k){font-size:18px;max-width:62ch}
+.photo{grid-column:2;margin-top:44px;position:relative;z-index:2;background:var(--blTint);display:grid;place-items:center;padding:30px}
+.photo img{width:240px;height:240px;object-fit:cover;display:block;border:6px solid #fff}
+.quote{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:30px 0 0 100px}
+.quote span{font-family:"Source Serif 4",serif;font-size:88px;line-height:.75;color:var(--orange)}
+.quote p{font-size:19px;text-align:right}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:64px}
+.det h3{font-size:30px;margin-bottom:16px}
+.det h4{font-family:"Source Serif 4",serif;font-weight:400;font-size:24px;margin:0 0 14px}
+.det p{font-size:18px}
+.det p+p{margin-top:6px}
+.open{margin-top:64px;background:var(--panel);padding:clamp(26px,4vw,48px)}
+.open .in{max-width:74ch}
+.open h2{font-size:clamp(30px,3.4vw,40px)}
+.open h3{margin:30px 0 10px;font-size:26px}
 .open p,.open li{font-size:18px}
 .open p+p{margin-top:14px}
 .open ul{margin:0;padding-left:1.2em}
 .open li+li{margin-top:8px}
-.open .end{margin-top:22px}
-@media(max-width:600px){.bio{grid-template-columns:minmax(0,1fr)}.bio img{width:160px;height:160px}}
-footer{background:var(--sea);color:#cfdcf0;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
-footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
-@media(max-width:900px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}.guests,.labs,.share{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.top,.cotw,.split,.pwc .wrap{grid-template-columns:minmax(0,1fr)}.cotw{gap:28px}}
-@media(max-width:600px){nav a{display:none}nav b{font-size:20px}.idea{grid-template-columns:minmax(0,1fr)}.legend{font-size:18px}.cap{grid-template-columns:minmax(0,1fr) auto auto}.cap .pv{order:2}.cap .nx{order:3}body{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.runner{display:none}}
+.open .end{margin-top:24px}
+
+/* footer */
+footer{background:var(--deep);color:#d9e2ef;font-size:16px;padding-top:56px;padding-bottom:0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) minmax(0,1.2fr);gap:28px 40px;padding-bottom:44px}
+footer .mark b{color:#fff}
+footer .mark small{color:#c4cfdf}
+footer .mark .sq{background:#fff;color:var(--deep)}
+footer nav a,footer .ct a{display:block;text-decoration:none;padding:3px 0;color:#fff}
+footer nav a:hover,footer .ct a:hover{text-decoration:underline}
+footer .ct p+p{margin-top:8px}
+.base{border-top:1px solid #ffffff26;padding:18px 0 22px;font-size:14px;color:#c4cfdf;text-align:center}
+.bar{height:8px;background:var(--orange)}
+
+@media(max-width:980px){.cards,.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.idea{grid-template-columns:repeat(2,minmax(0,1fr))}.share{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.intro,.split{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:minmax(0,1fr)}.blk{grid-row:auto;grid-column:auto;margin-right:0}.photo,.quote{grid-column:auto}.photo{margin-top:0}.quote{padding:26px 0 0}.det{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:17px}.top{position:static}.top .wrap{flex-wrap:wrap;padding-top:10px;min-height:0}.links{width:100%;padding-bottom:4px;flex-wrap:wrap;gap:0 18px}.links a{font-size:16px;padding:6px 0}.cards,.cards.four,.idea,.share,.wb{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:repeat(2,minmax(0,1fr))}.sel select{min-width:0;width:100%}.sel{width:100%}footer .wrap{grid-template-columns:minmax(0,1fr)}.stats strong{font-size:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Susan Grover · UCSB</b><a href="#idea">The idea</a><a href="#games">Games</a><a href="#companies">Company of the week</a><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#bio">Bio</a></div></nav>
-
-<header class="hero band">
+<header class="top pad">
   <div class="wrap">
-    <div class="top">
+    <a class="mark" href="#top" aria-label="Susan Grover, back to the top"><span class="sq" aria-hidden="true">SG</span><span><b>Susan Grover</b><small>Department of Economics · UC Santa Barbara</small></span></a>
+    <nav class="links" aria-label="Sections"><a href="#idea">The idea</a><a href="#games">Games</a><a href="#companies">Companies</a><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#bio">Bio</a></nav>
+  </div>
+</header>
+
+<div class="band pad" id="top">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="You are here"><li>UC Santa Barbara</li><li>Department of Economics</li><li>Susan Grover</li></ol>
+    <h1>Susan Grover</h1>
+    <p class="role">Lecturer, Department of Economics, UC Santa Barbara</p>
+  </div>
+</div>
+
+<main>
+<section class="sec pad" aria-labelledby="intro-h">
+  <div class="wrap">
+    <div class="intro">
       <div>
-        <h1>Managerial accounting, played as a season. <span class="a">Margin Cup</span>, then <span class="b">CFO Cup</span>.</h1>
+        <h2 id="intro-h">Managerial accounting, played as a season. <em>Margin Cup</em>, then <i>CFO Cup</i>.</h2>
         <p class="lede">Susan Grover teaches managerial accounting, corporate finance and equity analysis in the Department of Economics at UC Santa Barbara. In Econ 137A and 137B, every week ends with a team game, a real company, and a scoreboard.</p>
       </div>
       <div class="stats">
@@ -157,17 +197,25 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
         <div><strong>1</strong><span>company your team chooses</span></div>
       </div>
     </div>
-    <div class="fig" id="fig" aria-label="The season track: eleven Margin Cup games lead to eleven CFO Cup games"><svg id="trk" role="img"></svg></div>
-    <div class="legend"><span class="l">Margin Cup · Econ 137A</span><span class="r">CFO Cup · Econ 137B</span></div>
-    <div class="cap" aria-live="polite">
-      <button class="pv" id="pv" aria-label="Previous game">‹</button>
-      <div><strong id="capT">Food Truck Tycoon</strong><p id="capD">Pick a truck and a price</p></div>
-      <button class="nx" id="nx" aria-label="Next game">›</button>
-    </div>
-  </div>
-</header>
 
-<section class="band" id="idea">
+    <div class="find" role="search">
+      <label class="vh" for="q">Search this site</label>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search by game, company, chapter or keyword" autocomplete="off">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="12.5" cy="12.5" r="9" fill="none" stroke="#1b1f27" stroke-width="2"/><path d="M19 19l8 8" stroke="#1b1f27" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="filters">
+        <p>Filter by:</p>
+        <div class="sel"><label class="vh" for="cat">Category</label><select id="cat"></select></div>
+        <button class="clear" id="clr" type="button" hidden>Clear search</button>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="cards" id="hub"></div>
+  </div>
+</section>
+
+<section class="sec pad grey" id="idea">
   <div class="wrap">
     <h2>Two cups, one path</h2>
     <p class="lede">Students take 137A and then 137B, so by the second quarter they already know the format and can play harder. Each Cup runs all quarter: a short game ends most class days, a formula picks the winner, and the points add up.</p>
@@ -180,34 +228,36 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
   </div>
 </section>
 
-<section class="band cup or" id="games">
+<section class="sec pad" id="games">
   <div class="wrap">
-    <div class="cuphead"><h2>The Margin Cup</h2><span class="tag">Econ 137A · Managerial accounting</span></div>
+    <div class="head"><h2>The Margin Cup</h2><span class="tag">Econ 137A · Managerial accounting</span></div>
     <p class="lede">Students play the cost accountant and controller: price a job, close the month, pick which segment to keep and which project to fund.</p>
-    <div class="games" id="gA"></div>
+    <div class="cards four" id="gA"></div>
   </div>
 </section>
 
-<section class="band cup bl">
+<section class="sec pad grey" id="cfo">
   <div class="wrap">
-    <div class="cuphead"><h2>The CFO Cup</h2><span class="tag">Econ 137B · Performance, risk and corporate finance</span></div>
+    <div class="head"><h2>The CFO Cup</h2><span class="tag">Econ 137B · Performance, risk and corporate finance</span></div>
     <p class="lede">Second quarter, bigger chair. Teams set budgets and bonuses, argue over transfer prices, price risk, trade options on paper and decide whether to hedge.</p>
-    <div class="games" id="gB"></div>
+    <div class="cards four" id="gB"></div>
   </div>
 </section>
 
-<section class="band" id="companies">
+<section class="sec pad" id="companies">
   <div class="wrap">
     <h2>A company of the week, and one big question</h2>
     <p class="lede">Each week opens on Tuesday with a real company and a question worth arguing about. Students give a gut answer, learn the chapter, play the game, and on Thursday say whether they changed their mind. A Friday challenge on the same company earns a bonus Cup point.</p>
-    <div class="cotw">
-      <div><h3><span class="chip" style="background:var(--surf)"></span>137A, Margin Cup</h3><ol class="co" id="coA"></ol></div>
-      <div><h3><span class="chip" style="background:var(--sea);box-shadow:inset 0 0 0 3px var(--sky)"></span>137B, CFO Cup</h3><ol class="co" id="coB"></ol></div>
+    <div class="tabs" role="tablist" aria-label="Course">
+      <button role="tab" id="t-a" aria-controls="co-137a" aria-selected="true">137A, Margin Cup</button>
+      <button role="tab" id="t-b" aria-controls="co-137b" aria-selected="false" tabindex="-1">137B, CFO Cup</button>
     </div>
+    <div role="tabpanel" id="co-137a" aria-labelledby="t-a"><div class="cards four" id="coA"></div></div>
+    <div role="tabpanel" id="co-137b" aria-labelledby="t-b"><div class="cards four" id="coB"></div></div>
   </div>
 </section>
 
-<section class="band bl" id="cases">
+<section class="sec pad grey" id="cases">
   <div class="wrap">
     <h2>Your company, your numbers</h2>
     <p class="lede">In 137B each team picks a real public company it cares about and does the CFO's job on it, with figures from its own 10-K.</p>
@@ -232,35 +282,31 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
         </div>
       </div>
     </div>
-    <h3 style="margin-top:44px">Spreadsheet labs in 137A</h3>
-    <div class="labs">
-      <div class="lab"><b>Tesla</b><span>A budgeting lab with a browser autograder students run on their own workbook.</span></div>
-      <div class="lab"><b>Starbucks Boardroom</b><span>Keep, drop or reshape: a relevant-costs lab set in the week Starbucks is company of the week.</span></div>
-      <div class="lab"><b>Chipotle Burrito Bets</b><span>Should a new restaurant get built? A capital budgeting lab with its own autograder.</span></div>
+    <div class="sub" id="labs">
+      <h3 style="font-size:32px">Spreadsheet labs in 137A</h3>
+      <div class="cards" id="labCards"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="guests">
+<section class="sec pad" id="guests">
   <div class="wrap">
     <h2>People who do this for a living</h2>
     <p class="lede">Guest days run as interviews. Teams send questions in advance, the class asks them, and the guest picks the best one, which earns a bonus Cup point.</p>
-    <div class="guests">
-      <div class="gu"><p class="k">Guest speaker, Winter 2027</p><h3>Tiffany Gantus</h3><p>Former Head of Compliance at Restoration Hardware (RH), on what a compliance chief watches and how the numbers reach the boardroom.</p></div>
-      <div class="gu"><p class="k">In the Transfer Price War Room</p><h3>A guest IRS auditor</h3><p>Divisions in two tax countries negotiate a price. Then a real auditor picks deals to check, and a price outside the arm's-length range costs points.</p></div>
-      <div class="gu"><p class="k">Every guest day</p><h3>Students ask the questions</h3><p>Each team submits two questions. The guest's favorite question wins, so students learn to ask well, not just answer.</p></div>
+    <div class="cards" id="guestCards"></div>
+  </div>
+</section>
+
+<section class="sec pad grey" id="ai">
+  <div class="wrap">
+    <div class="ai">
+      <span class="q" aria-hidden="true">“</span>
+      <div><h2>AI case studies, in class</h2><p>With funding from PwC, these courses are building AI-based case studies that students work through during class: real companies, live data, and a team decision at the end.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band pwc">
-  <div class="wrap">
-    <h2>AI case studies, in class</h2>
-    <p>With funding from PwC, these courses are building AI-based case studies that students work through during class: real companies, live data, and a team decision at the end.</p>
-  </div>
-</section>
-
-<section class="band" id="instructors">
+<section class="sec pad" id="instructors">
   <div class="wrap">
     <h2>For other instructors</h2>
     <p class="lede">Everything here was built to run in a normal 75-minute class with a TA and a spreadsheet. If you teach managerial accounting or corporate finance and want to try a Cup, the materials are yours to borrow.</p>
@@ -276,19 +322,26 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
   </div>
 </section>
 
-<section class="band" id="bio">
+<section class="sec pad grey" id="bio">
   <div class="wrap">
     <h2>About Susan Grover</h2>
-    <div class="bio">
-      <img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="Photo of Susan Grover" width="200" height="200" loading="lazy">
-      <div class="txt">
+    <div class="prof">
+      <div class="blk">
+        <h3>Professional experience</h3>
         <p class="k">Lecturer, Department of Economics, UC Santa Barbara</p>
         <p>Susan graduated Cum Laude and Phi Beta Kappa from the University of California, Santa Barbara, where she majored in Economics and Art History. She began her finance career as an analyst for Migros Bank, in Lugano, Switzerland. She worked as an auditor, in both Los Angeles and Milan, Italy, for Deloitte, where she earned her CPA. She left Deloitte to be the Country Controller for JP Morgan, Italy.</p>
         <p>Susan returned to the U.S. to help High Net Worth Family Offices manage their investment portfolios. One of the Family Offices won Family Office of the year, granted by Institutional Investor. She also facilitated the sale of Mt. Eden Investment Advisors to Evercore Wealth Management. Her latest position was Director of Finance for SunFunder, an Impact Investment Fund, that financed Solar Projects in Africa and Asia.</p>
-        <a class="btn" href="https://econ.ucsb.edu/people/lecturers/susan-grover">Full UCSB faculty profile</a>
       </div>
+      <div class="photo"><img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="Photo of Susan Grover" width="240" height="240" loading="lazy"></div>
+      <div class="quote"><span aria-hidden="true">“</span><p>The people who did well weren&#39;t the ones who knew the most rules. They were the ones who could look at a page of numbers and say what decision it pointed to.</p></div>
+    </div>
+    <div class="det">
+      <div><h3>My details</h3><a class="btn" href="https://econ.ucsb.edu/people/lecturers/susan-grover">Full UCSB faculty profile</a></div>
+      <div><h4>Contact details</h4><p><a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a></p></div>
+      <div><h4>Courses</h4><p>Econ 137A, Managerial Accounting</p><p>Econ 137B, Performance, Risk and Corporate Finance</p></div>
     </div>
     <div class="open" id="open-house">
+      <div class="in">
       <h2>Open house: Winter 2027</h2>
       <p style="margin-top:14px">I didn&#39;t start out as a teacher. I started as an analyst at a bank in Lugano, then worked as an auditor for Deloitte in Los Angeles and Milan, as Country Controller for JP Morgan in Italy, with family offices managing their portfolios, and as Director of Finance for a fund that financed solar projects in Africa and Asia. In every one of those jobs, the people who did well weren&#39;t the ones who knew the most rules. They were the ones who could look at a page of numbers and say what decision it pointed to. That is what I try to teach.</p>
       <h3>How I teach</h3>
@@ -309,11 +362,22 @@ footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px}
       <h3>What this isn&#39;t</h3>
       <p>The course itself, with its lectures, quizzes and grades, is for students enrolled at UCSB, and I can&#39;t answer everyone&#39;s questions the way I answer theirs. And following along takes work. Reading the question is easy. Picking one company and doing the math is where the learning happens.</p>
       <p class="end">If one of these questions changes how you read a company&#39;s numbers, pass it on to a friend or a colleague. Good questions are meant to travel.</p>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer class="band"><div class="wrap"><b>Margin Cup · CFO Cup</b><span>Econ 137A and 137B, Department of Economics, UC Santa Barbara · <a href="https://econ.ucsb.edu/people/lecturers/susan-grover">Faculty profile</a> · susangrover@ucsb.edu</span></div></footer>
+<footer class="pad">
+  <div class="wrap">
+    <div><a class="mark" href="#top"><span class="sq" aria-hidden="true">SG</span><span><b>Susan Grover</b><small>Margin Cup · CFO Cup</small></span></a></div>
+    <nav aria-label="Footer, courses"><a href="#idea">The idea</a><a href="#games">Margin Cup games</a><a href="#cfo">CFO Cup games</a><a href="#companies">Companies of the week</a></nav>
+    <nav aria-label="Footer, more"><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#open-house">Open house</a></nav>
+    <div class="ct"><p>Econ 137A and 137B, Department of Economics, UC Santa Barbara</p><p><a href="https://econ.ucsb.edu/people/lecturers/susan-grover">Faculty profile</a><a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a></p></div>
+  </div>
+  <div class="base">Margin Cup · CFO Cup · Econ 137A and 137B, UC Santa Barbara</div>
+</footer>
+<div class="bar"></div>
 
 <script>
 {
@@ -361,52 +425,88 @@ const CB=[["Nike","Sales are shrinking while costs get cut. Which four numbers w
 ["Southwest Airlines","Southwest hedged jet fuel for decades, then quit. Is a hedge a cost or insurance?"],
 ["Netflix","More than half of Netflix's revenue is in other currencies. If the dollar jumps 10%, what happens?"],
 ["Airbus","Airbus has locked in about $74 billion of dollar sales years ahead. Should a CFO ever stop hedging?"]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=(g,i,n)=>`<article class="g${i===n-1?" fin":""}"><span class="n">${i===n-1?"F":i+1}</span><h3>${esc(g[0])}</h3><span class="c">${esc(g[1])}</span><p>${esc(g[2])}</p></article>`;
-document.getElementById("gA").innerHTML=A.map((g,i)=>card(g,i,A.length)).join("");
-document.getElementById("gB").innerHTML=B.map((g,i)=>card(g,i,B.length)).join("");
-const row=(c,i)=>`<li><span class="w">Wk ${i+1}</span><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`;
-document.getElementById("coA").innerHTML=CA.map(row).join("");
-document.getElementById("coB").innerHTML=CB.map(row).join("");
+const LABS=[["Tesla","A budgeting lab with a browser autograder students run on their own workbook."],
+["Starbucks Boardroom","Keep, drop or reshape: a relevant-costs lab set in the week Starbucks is company of the week."],
+["Chipotle Burrito Bets","Should a new restaurant get built? A capital budgeting lab with its own autograder."]];
+const GUESTS=[["Guest speaker, Winter 2027","Tiffany Gantus","Former Head of Compliance at Restoration Hardware (RH), on what a compliance chief watches and how the numbers reach the boardroom.","mic"],
+["In the Transfer Price War Room","A guest IRS auditor","Divisions in two tax countries negotiate a price. Then a real auditor picks deals to check, and a price outside the arm's-length range costs points.","scale"],
+["Every guest day","Students ask the questions","Each team submits two questions. The guest's favorite question wins, so students learn to ask well, not just answer.","ask"]];
+const SHARE=[["Game books","Run sheets for every game: timing, materials, scoring and debrief questions."],["Scoreboards","One workbook per section ranks teams, totals Cup points and works out extra credit."],["Printable cards and handouts","Job cards, fact cards, bid slips and one-page student handouts for each game."],["Company of the week kits","Ten companies per course, each with a hook, a big question and a Friday challenge."],["Own-company case","Student workbooks, instructions, an autograder and grading rubrics for the memo and video."],["Talks and workshops","A session on running a Cup, for a department or a teaching conference."]];
 
-const all=A.map((g,i)=>({cup:"Margin Cup",n:i,g})).concat(B.map((g,i)=>({cup:"CFO Cup",n:i,g})));
-let sel=3;
-const s=document.getElementById("trk"),fig=document.getElementById("fig");
-const capT=document.getElementById("capT"),capD=document.getElementById("capD");
-const trophy=(x,y,h,c,lt)=>{const w=h*.62;return `<g transform="translate(${x},${y})">
-<ellipse cx="0" cy="${h*.02}" rx="${w*.62}" ry="${h*.05}" fill="#000" opacity=".22"/>
-<rect x="${-w*.38}" y="${-h*.16}" width="${w*.76}" height="${h*.16}" rx="${h*.02}" fill="#0a1a33"/>
-<rect x="${-w*.38}" y="${-h*.16}" width="${w*.76}" height="${h*.035}" fill="#ffffff" opacity=".18"/>
-<rect x="${-w*.07}" y="${-h*.36}" width="${w*.14}" height="${h*.21}" fill="${c}"/>
-<path d="M${-w*.24} ${-h*.15} L${w*.24} ${-h*.15} L${w*.16} ${-h*.22} L${-w*.16} ${-h*.22}Z" fill="${c}"/>
-<path d="M${-w*.5} ${-h*.98} Q${-w*.82} ${-h*.98} ${-w*.78} ${-h*.78} Q${-w*.74} ${-h*.6} ${-w*.34} ${-h*.56}" fill="none" stroke="${c}" stroke-width="${h*.045}"/>
-<path d="M${w*.5} ${-h*.98} Q${w*.82} ${-h*.98} ${w*.78} ${-h*.78} Q${w*.74} ${-h*.6} ${w*.34} ${-h*.56}" fill="none" stroke="${c}" stroke-width="${h*.045}"/>
-<path d="M${-w*.5} ${-h}L${w*.5} ${-h}Q${w*.48} ${-h*.42} 0 ${-h*.36}Q${-w*.48} ${-h*.42} ${-w*.5} ${-h}Z" fill="${c}"/>
-<path d="M${w*.08} ${-h}L${w*.5} ${-h}Q${w*.48} ${-h*.42} 0 ${-h*.36}Q${w*.3} ${-h*.5} ${w*.08} ${-h}Z" fill="#000" opacity=".16"/>
-<path d="M${-w*.36} ${-h*.94}Q${-w*.34} ${-h*.6} ${-w*.12} ${-h*.5}" fill="none" stroke="${lt}" stroke-width="${h*.03}" stroke-linecap="round" opacity=".85"/>
-<rect x="${-w*.5}" y="${-h*1.02}" width="${w}" height="${h*.05}" rx="${h*.02}" fill="${lt}" opacity=".9"/></g>`};
-const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,small=W<520;
- const th=Math.min(H*.62,small?96:150),pad=th*.55+6,x0=pad*1.15,x1=W-pad*1.15,base=H-10;
- const top=H*.18,bot=H*.86,mid=(top+bot)/2,amp=(bot-top)/2-8,N=all.length;
- const P=t=>{const x=x0+(x1-x0)*t;return [x,mid+amp*Math.sin(t*Math.PI*3+Math.PI/2)*(.35+.65*Math.sin(t*Math.PI))]};
- let d="";for(let k=0;k<=120;k++){const [x,y]=P(k/120);d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
- const r=small?7:Math.max(11,Math.min(16,(x1-x0)/N*.32));
- let out=`<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ff6a2b"/><stop offset=".5" stop-color="#ffb08a"/><stop offset=".52" stop-color="#8fcbff"/><stop offset="1" stop-color="#5cb4ff"/></linearGradient></defs>`;
- out+=`<path d="${d}" fill="none" stroke="#ffffff1f" stroke-width="${r*2+10}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#tg)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
- const hx=(x0+x1)/2;out+=`<line x1="${hx}" y1="${top-14}" x2="${hx}" y2="${bot+14}" stroke="#ffffff33" stroke-width="1"/>`;
- out+=trophy(pad*.62,base,th,"#ff6a2b","#ffd1b8")+trophy(W-pad*.62,base,th,"#5cb4ff","#d9efff");
- all.forEach((o,i)=>{const t=(i+.5)/N,[x,y]=P(t),fin=o.n===10,c=o.cup==="Margin Cup"?"#ff6a2b":"#5cb4ff";
-  out+=`<g class="dot${i===sel?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(o.cup+" game "+(o.n+1)+": "+o.g[0])}"><circle class="ring" cx="${x}" cy="${y}" r="${r+5}"/><circle cx="${x}" cy="${y}" r="${fin?r+2:r}" fill="${fin?"#fff":c}" stroke="${fin?c:"#0d3266"}" stroke-width="${fin?4:2}"/>${small?"":`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="${fin?"#0d3266":"#0a1a33"}" pointer-events="none">${fin?"F":o.n+1}</text>`}</g>`});
- out+=`<circle class="runner" r="5" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
- s.innerHTML=out};
-const show=()=>{const o=all[sel];capT.textContent=`${o.cup} · ${o.n===10?"Finals":"Game "+(o.n+1)}: ${o.g[0]}`;capD.textContent=o.g[2];s.querySelectorAll(".dot").forEach(e=>e.classList.toggle("on",+e.dataset.i===sel))};
-const pick=i=>{sel=(i+all.length)%all.length;show()};
-s.addEventListener("click",e=>{const g=e.target.closest(".dot");if(g)pick(+g.dataset.i)});
-s.addEventListener("keydown",e=>{const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.i)}});
-document.getElementById("pv").addEventListener("click",()=>pick(sel-1));
-document.getElementById("nx").addEventListener("click",()=>pick(sel+1));
-const ro=new ResizeObserver(()=>{draw();show()});ro.observe(fig);
-draw();show();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N="#0d3266",D="#0a1f3d",O="#ff6a2b",S="#5cb4ff",OT="#fff1e8",BT="#ebf4ff",W="#ffffff";
+const svg=(body,bg)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true" focusable="false"><rect width="400" height="250" fill="${bg}"/>${body}</svg>`;
+const grid=(c,o)=>{let g="";for(let x=40;x<400;x+=40)g+=`<line x1="${x}" y1="0" x2="${x}" y2="250" stroke="${c}" stroke-opacity="${o}"/>`;for(let y=50;y<250;y+=50)g+=`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="${c}" stroke-opacity="${o}"/>`;return g};
+const ART={
+paths:()=>svg(grid(W,.07)+`<path d="M-10 40 C120 40 150 125 250 125" fill="none" stroke="${O}" stroke-width="7"/><path d="M-10 210 C120 210 150 125 250 125" fill="none" stroke="${S}" stroke-width="7"/><path d="M250 125 H372" stroke="${W}" stroke-width="7"/><path d="M362 110 L384 125 L362 140" fill="none" stroke="${W}" stroke-width="7" stroke-linejoin="round"/>`+[[60,42,O],[130,68,O],[60,208,S],[130,182,S]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${D}" stroke="${c}" stroke-width="5"/>`).join("")+`<circle cx="250" cy="125" r="14" fill="${W}"/>`,D),
+bars:()=>svg(grid(N,.08)+[50,82,70,110,128,150].map((h,i)=>{const x=46+i*52,c=h*.62;return `<rect x="${x}" y="${210-h}" width="34" height="${h-c}" fill="#ffb48a"/><rect x="${x}" y="${210-c}" width="34" height="${c}" fill="${O}"/>`}).join("")+`<line x1="30" y1="210" x2="370" y2="210" stroke="${N}" stroke-width="3"/><line x1="30" y1="128" x2="370" y2="128" stroke="${N}" stroke-width="2" stroke-dasharray="7 7"/>`,OT),
+line:()=>svg(grid(W,.08)+[[60,150,120,170],[100,130,105,160],[140,140,100,150],[180,110,85,135],[220,120,90,140],[260,90,70,120],[300,95,60,110],[340,70,45,95]].map(([x,o,hi,lo],i)=>{const c=i%3==1?W:S,top=Math.min(o,lo),bot=Math.max(o,lo);return `<line x1="${x}" y1="${hi-10}" x2="${x}" y2="${bot+16}" stroke="${c}" stroke-width="2"/><rect x="${x-9}" y="${top}" width="18" height="${Math.max(bot-top,10)}" fill="${c}"/>`}).join("")+`<path d="M30 200 C110 190 140 150 200 140 S310 80 380 60" fill="none" stroke="${O}" stroke-width="5"/>`,N),
+cal:()=>{let b=`<rect x="70" y="34" width="260" height="34" fill="${N}"/>`;for(let r=0;r<4;r++)for(let c=0;c<7;c++){const x=70+c*37.1,y=72+r*37,hl=(c===1||c===3),pick=(r===1&&c===1);b+=`<rect x="${x+2}" y="${y+2}" width="33" height="33" fill="${pick?O:hl?"#cfe6ff":W}" stroke="#c7d3e3"/>`}b+=`<circle cx="111" cy="128" r="7" fill="${W}"/>`;return svg(grid(N,.06)+b,BT)},
+sheet:()=>{let b=`<rect x="50" y="36" width="300" height="26" fill="${N}"/>`;const col=["#ffd9bf","#cfe6ff","#fff1a8","#c9efd6",W];const pat=[[0,0,1,2,2],[0,0,1,2,3],[0,4,1,2,3],[0,0,1,2,2],[4,0,1,2,3]];pat.forEach((row,r)=>row.forEach((k,c)=>{b+=`<rect x="${50+c*60}" y="${62+r*30}" width="60" height="30" fill="${col[k]}" stroke="#b9c3d1"/>`}));b+=`<path d="M300 182 l12 12 l24 -26" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;return svg(b,"#f3f4f6")},
+labs:()=>{const seg=(a0,a1,c)=>{const r=62,cx=140,cy=125,p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0} ${y0} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="30"/>`};const t=Math.PI*2,s=-Math.PI/2;return svg(grid(N,.06)+seg(s,s+t*.45,O)+seg(s+t*.45,s+t*.75,N)+seg(s+t*.75,s+t,S)+[70,110,90,140].map((h,i)=>`<rect x="${250+i*30}" y="${190-h}" width="20" height="${h}" fill="${i==3?O:N}"/>`).join("")+`<line x1="240" y1="190" x2="370" y2="190" stroke="${N}" stroke-width="3"/>`,W)},
+talk:()=>svg(grid(W,.07)+`<path d="M60 50 h170 a14 14 0 0 1 14 14 v66 a14 14 0 0 1 -14 14 h-110 l-30 26 v-26 h-30 a14 14 0 0 1 -14 -14 v-66 a14 14 0 0 1 14 -14z" fill="${W}"/><path d="M190 120 h150 a14 14 0 0 1 14 14 v56 a14 14 0 0 1 -14 14 h-24 v24 l-28 -24 h-98 a14 14 0 0 1 -14 -14 v-56 a14 14 0 0 1 14 -14z" fill="${O}"/>`+[74,94,114].map((y,i)=>`<rect x="70" y="${y-4}" width="${150-i*40}" height="8" rx="4" fill="${N}" opacity=".35"/>`).join("")+[148,168].map((y,i)=>`<rect x="212" y="${y-4}" width="${120-i*40}" height="8" rx="4" fill="${W}" opacity=".7"/>`).join(""),N),
+net:()=>{const P=[[60,60],[130,170],[180,80],[250,150],[320,70],[350,190],[100,115],[230,40],[290,210]];const E=[[0,2],[0,6],[6,1],[1,3],[2,3],[2,7],[7,4],[3,4],[3,5],[3,8],[6,2],[4,5]];return svg(grid(W,.06)+E.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${S}" stroke-opacity=".55" stroke-width="2"/>`).join("")+P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i==3?16:9}" fill="${i==3?O:i%3==0?S:W}"/>`).join(""),D)},
+docs:()=>svg(grid(N,.06)+`<rect x="150" y="40" width="150" height="180" fill="#cfe6ff" stroke="${N}" stroke-width="2" transform="rotate(8 225 130)"/><rect x="120" y="38" width="150" height="180" fill="${W}" stroke="${N}" stroke-width="2" transform="rotate(-5 195 128)"/><g transform="rotate(-5 195 128)"><rect x="120" y="38" width="150" height="26" fill="${O}"/>`+[84,104,124,144,164,184].map((y,i)=>`<rect x="136" y="${y}" width="${i%2?90:118}" height="7" fill="${N}" opacity=".3"/>`).join("")+`</g>`,BT),
+door:()=>svg(`<rect x="0" y="170" width="400" height="80" fill="#ffd9bf"/><circle cx="200" cy="170" r="54" fill="${O}"/>`+[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1+i/6);return `<line x1="${200+70*Math.cos(a)}" y1="${170+70*Math.sin(a)}" x2="${200+92*Math.cos(a)}" y2="${170+92*Math.sin(a)}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`}).join("")+`<line x1="0" y1="170" x2="400" y2="170" stroke="${N}" stroke-width="4"/><rect x="30" y="196" width="120" height="6" fill="${N}" opacity=".3"/><rect x="250" y="214" width="120" height="6" fill="${N}" opacity=".3"/>`,OT),
+mic:()=>svg(grid(W,.07)+`<rect x="176" y="40" width="48" height="96" rx="24" fill="${W}"/><path d="M152 110 a48 48 0 0 0 96 0" fill="none" stroke="${S}" stroke-width="7"/><line x1="200" y1="158" x2="200" y2="196" stroke="${S}" stroke-width="7"/><line x1="166" y1="200" x2="234" y2="200" stroke="${S}" stroke-width="7" stroke-linecap="round"/>`+[60,82,104].map(y=>`<line x1="186" y1="${y}" x2="214" y2="${y}" stroke="${N}" stroke-opacity=".35" stroke-width="3"/>`).join(""),N),
+scale:()=>svg(grid(N,.07)+`<line x1="200" y1="46" x2="200" y2="200" stroke="${N}" stroke-width="7"/><line x1="110" y1="74" x2="290" y2="74" stroke="${N}" stroke-width="7" stroke-linecap="round"/><rect x="160" y="196" width="80" height="12" fill="${N}"/><path d="M110 74 L80 140 H140Z" fill="none" stroke="${N}" stroke-width="3"/><path d="M290 74 L260 140 H320Z" fill="none" stroke="${N}" stroke-width="3"/><path d="M76 140 a34 18 0 0 0 68 0z" fill="${O}"/><path d="M256 140 a34 18 0 0 0 68 0z" fill="${S}"/><circle cx="200" cy="46" r="9" fill="${O}"/>`,OT),
+ask:()=>svg(grid(N,.06)+`<circle cx="200" cy="118" r="70" fill="${N}"/><text x="200" y="152" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-size="100" fill="${W}">?</text><circle cx="290" cy="64" r="18" fill="${O}"/><circle cx="112" cy="190" r="12" fill="${S}"/>`,BT)
+};
+const tileNum=(n,cup,fin)=>{const a=cup==="A",bg=fin?N:a?OT:BT,fg=fin?W:a?"#b83a0a":N,acc=a?O:S;return svg(grid(fin?W:N,.07)+`<circle cx="340" cy="190" r="26" fill="${acc}"/><text x="34" y="196" font-family="'Source Serif 4',Georgia,serif" font-size="${fin?96:150}" fill="${fg}">${fin?"Finals":n}</text><text x="34" y="56" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${fin?W:N}" opacity=".85">${a?"Margin Cup":"CFO Cup"}${fin?"":" · Game"}</text>`,bg)};
+const tileName=(name,cup,wk)=>{const a=cup==="A",fg=a?N:W,fs=name.length>14?36:name.length>9?44:54;return svg(grid(a?N:W,.07)+`<text x="30" y="62" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${a?"#b83a0a":S}">${wk}</text><text x="30" y="160" font-family="'Source Serif 4',Georgia,serif" font-size="${fs}" fill="${fg}">${esc(name)}</text><rect x="30" y="186" width="56" height="4" fill="${a?O:S}"/>`,a?OT:N)};
+const photo=()=>`<div style="width:100%;height:100%;background:${N};display:grid;place-items:center"><img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="" style="width:60%;height:auto;aspect-ratio:1;max-width:170px;object-fit:cover;border:5px solid #fff" loading="lazy"></div>`;
+
+const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";return `<${tag} class="card"${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}</div><div class="body"><span class="k">${esc(it.k)}</span><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`};
+
+/* section content */
+const gameItems=(L,cup)=>L.map((g,i)=>({cat:cup==="A"?"ma":"cf",k:g[1],t:g[0],d:g[2],pic:tileNum(i+1,cup,i===L.length-1),href:cup==="A"?"#games":"#cfo"}));
+const coItems=(L,cup)=>L.map((c,i)=>({cat:"co",k:(cup==="A"?"137A, Margin Cup":"137B, CFO Cup")+" · Week "+(i+1),t:c[0],d:c[1],pic:tileName(c[0],cup,"Week "+(i+1)),href:cup==="A"?"#co-137a":"#co-137b"}));
+const GA=gameItems(A,"A"),GB=gameItems(B,"B"),CoA=coItems(CA,"A"),CoB=coItems(CB,"B");
+const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:tileName(l[0],"A","Lab"),href:"#labs"}));
+const GuI=GUESTS.map(g=>({cat:"gu",k:g[0],t:g[1],d:g[2],pic:ART[g[3]](),href:"#guests"}));
+const ShI=SHARE.map(s=>({cat:"in",k:"For instructors",t:s[0],d:s[1],pic:ART.docs(),href:"#instructors"}));
+const SECTIONS=[
+{cat:"te",k:"Teaching approach",t:"Two cups, one path",pic:ART.paths(),href:"#idea"},
+{cat:"ma",k:"Econ 137A · Managerial accounting",t:"The Margin Cup: eleven team games",pic:ART.bars(),href:"#games"},
+{cat:"cf",k:"Econ 137B · Performance, risk and corporate finance",t:"The CFO Cup: eleven team games",pic:ART.line(),href:"#cfo"},
+{cat:"co",k:"Companies of the week",t:"A company of the week, and one big question",pic:ART.cal(),href:"#companies"},
+{cat:"cs",k:"Case studies",t:"Your company, your numbers",pic:ART.sheet(),href:"#cases"},
+{cat:"cs",k:"Case studies",t:"Spreadsheet labs in 137A",pic:ART.labs(),href:"#labs"},
+{cat:"gu",k:"Guests",t:"People who do this for a living",pic:ART.talk(),href:"#guests"},
+{cat:"te",k:"Teaching approach",t:"AI case studies, in class",pic:ART.net(),href:"#ai"},
+{cat:"in",k:"For instructors",t:"For other instructors",pic:ART.docs(),href:"#instructors"},
+{cat:"ab",k:"About",t:"About Susan Grover",pic:photo(),href:"#bio"},
+{cat:"ab",k:"About",t:"Open house: Winter 2027",pic:ART.door(),href:"#open-house"}];
+
+document.getElementById("gA").innerHTML=GA.map(it=>card(it,false)).join("");
+document.getElementById("gB").innerHTML=GB.map(it=>card(it,false)).join("");
+document.getElementById("coA").innerHTML=CoA.map(it=>card(it,false)).join("");
+document.getElementById("coB").innerHTML=CoB.map(it=>card(it,false)).join("");
+document.getElementById("labCards").innerHTML=LabI.map(it=>card(it,false)).join("");
+document.getElementById("guestCards").innerHTML=GuI.map(it=>card(it,false)).join("");
+
+/* search and filter */
+const CATS=[["all","All topics"],["te","Teaching approach"],["ma","Margin Cup games"],["cf","CFO Cup games"],["co","Companies of the week"],["cs","Case studies and labs"],["gu","Guests"],["in","For instructors"],["ab","About"]];
+const cat=document.getElementById("cat"),q=document.getElementById("q"),hub=document.getElementById("hub"),count=document.getElementById("count"),clr=document.getElementById("clr");
+cat.innerHTML=CATS.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+const EVERYTHING=[...SECTIONS,...GA,...GB,...CoA,...CoB,...LabI,...GuI,...ShI];
+const run=()=>{const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=cat.value;
+ const hit=it=>words.every(w=>(it.k+" "+it.t+" "+(it.d||"")).toLowerCase().includes(w));
+ const list=(!words.length&&c==="all")?SECTIONS:EVERYTHING.filter(it=>(c==="all"||it.cat===c)&&hit(it));
+ clr.hidden=!words.length&&c==="all";
+ count.textContent=list.length?`Displaying 1 - ${list.length} of ${list.length} results`:"No results. Try another word or category.";
+ hub.innerHTML=list.map(it=>card(it)).join("");};
+q.addEventListener("input",run);cat.addEventListener("change",run);
+clr.addEventListener("click",()=>{q.value="";cat.value="all";run();q.focus()});
+run();
+
+/* company tabs */
+const tabs=[...document.querySelectorAll('#companies [role=tab]')];
+const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on})};
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>pick(b));b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];pick(n);n.focus()}})});
+pick(tabs[0]);
+const fromHash=()=>{const h=location.hash.slice(1);const t=tabs.find(b=>b.getAttribute("aria-controls")===h);if(t){pick(t);document.getElementById("companies").scrollIntoView()}};
+window.addEventListener("hashchange",fromHash);fromHash();
 }
 </script>
 </body>
