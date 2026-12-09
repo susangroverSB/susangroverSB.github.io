@@ -73,6 +73,7 @@ a{color:inherit}
 .card .pic svg,.card .pic img{display:block;width:100%;height:100%}
 .card .body{padding:14px 16px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .k{font-size:14px;color:var(--mute)}
+.card.hue{border-top:6px solid var(--h)}.card.hue .body{background:var(--ht)}.card.hue .k{color:#3d4552}
 .card h3{font-size:24px;line-height:1.2}
 .card p{font-size:16.5px;line-height:1.5;color:var(--ink)}
 a.card:hover h3,a.card:focus-visible h3{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -424,6 +425,11 @@ const SHARE=[["Game books","Run sheets for every game: timing, materials, scorin
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const N="#0d3266",D="#0a1f3d",O="#ff6a2b",S="#5cb4ff",OT="#fff1e8",BT="#ebf4ff",W="#ffffff";
+const HUES=[{d:"#0f5c56",b:"#2ec4b6",a:"#ffc857",t:"#e3f7f4"},{d:"#4b2a8c",b:"#8e6cf0",a:"#ff8fb1",t:"#efe9ff"},{d:"#2b4c7e",b:"#ffc233",a:"#ff6b4a",t:"#fff6d9"},{d:"#8a1f52",b:"#ff5d8f",a:"#ffd23f",t:"#ffe8f0"},{d:"#1f5a2a",b:"#4cb944",a:"#ffd23f",t:"#e8f6e4"},{d:"#0b4a7a",b:"#38b6ff",a:"#ffd23f",t:"#e6f4ff"},{d:"#7a1f3d",b:"#ff6b4a",a:"#2ec4b6",t:"#ffece6"}];
+const mix=(a,b,t)=>"#"+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-t)+parseInt(b.substr(k,2),16)*t).toString(16).padStart(2,"0")).join("");
+const hueMap=h=>({"#0d3266":h.d,"#0a1f3d":mix(h.d,"#000000",.35),"#11305a":h.d,"#16365f":mix(h.d,"#ffffff",.12),"#ff6a2b":h.b,"#ff8f5e":mix(h.b,"#ffffff",.25),"#d9541c":mix(h.b,"#000000",.15),"#b83a0a":h.d,"#5cb4ff":h.a,"#9fd0ff":mix(h.a,"#ffffff",.4),"#fff1e8":h.t,"#ebf4ff":h.t,"#ffb48a":mix(h.b,"#ffffff",.45),"#ffd9bf":mix(h.b,"#ffffff",.7),"#cfe6ff":mix(h.a,"#ffffff",.65)});
+const hued=(str,h)=>{const m=hueMap(h);return str.replace(/#[0-9a-fA-F]{6}\b/g,c=>m[c.toLowerCase()]||c)};
+const hueOf=(i,cup)=>HUES[(i+(cup==="A"?0:3))%HUES.length];
 const svg=(body,bg)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true" focusable="false"><rect width="400" height="250" fill="${bg}"/>${body}</svg>`;
 const grid=(c,o)=>{let g="";for(let x=40;x<400;x+=40)g+=`<line x1="${x}" y1="0" x2="${x}" y2="250" stroke="${c}" stroke-opacity="${o}"/>`;for(let y=50;y<250;y+=50)g+=`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="${c}" stroke-opacity="${o}"/>`;return g};
 const ART={
@@ -474,7 +480,7 @@ const GPB=[
 ()=>[grid(N,.07)+ln(40,170,370,170,N,3)+ln(60,40,60,220,N,3)+`<line x1="200" y1="40" x2="200" y2="220" stroke="${S}" stroke-width="3" stroke-dasharray="7 6"/><path d="M60 196 H200 L350 56" fill="none" stroke="${O}" stroke-width="7" stroke-linejoin="round"/><circle cx="200" cy="196" r="8" fill="${N}"/>`,W],
 ()=>[grid(N,.07)+[[130,S,"€"],[270,N,"$"]].map(([x,c,t])=>`<circle cx="${x}" cy="110" r="56" fill="${c}"/><circle cx="${x}" cy="110" r="44" fill="none" stroke="${W}" stroke-width="3" opacity=".5"/>`+tx(x,134,t,64,W)).join("")+`<path d="M200 156 l40 14 v24 c0 22 -18 34 -40 42 c-22 -8 -40 -20 -40 -42 v-24z" fill="${O}"/><path d="M184 196 l11 11 l22 -24" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,OT],
 ()=>[grid(W,.07)+tx(250,168,"×2",120,W)+[[90,80,16,S],[130,175,10,O],[345,60,12,S],[355,190,8,O]].map(([x,y,r,c])=>`<path d="M${x} ${y-r} L${x+r*.3} ${y-r*.3} L${x+r} ${y} L${x+r*.3} ${y+r*.3} L${x} ${y+r} L${x-r*.3} ${y+r*.3} L${x-r} ${y} L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`).join(""),D]];
-const gamePic=(i,cup,fin)=>{const[body,bg]=(cup==="A"?GPA:GPB)[i](),lab=fin?"Finals":"Game "+(i+1),w=fin?68:(i>=9?88:78);return svg(body+`<rect x="14" y="14" width="${w}" height="30" fill="${cup==="A"?O:S}"/>`+tx(14+w/2,35,lab,16,cup==="A"?W:N,SS,"middle",' font-weight="700"'),bg)};
+const gamePic=(i,cup,fin)=>{const[body0,bg0]=(cup==="A"?GPA:GPB)[i](),h=hueOf(i,cup),body=hued(body0,h),bg=hued(bg0,h),lab=fin?"Finals":"Game "+(i+1),w=fin?68:(i>=9?88:78);return svg(body+`<rect x="14" y="14" width="${w}" height="30" fill="${h.d}"/>`+tx(14+w/2,35,lab,16,W,SS,"middle",' font-weight="700"'),bg)};
 /* company pictures: drawn for this site, no logos */
 const plane=(x,y,s,c,c2)=>`<g transform="translate(${x} ${y}) scale(${s})"><polygon points="-120,-10 -142,-62 -108,-62 -84,-10" fill="${c}"/><rect x="-128" y="-16" width="250" height="32" rx="16" fill="${c}"/><polygon points="-40,4 30,4 -18,58 -48,58" fill="${c2}"/><ellipse cx="2" cy="30" rx="20" ry="10" fill="${c2}"/>${Array.from({length:12},(_,i)=>`<circle cx="${-92+i*16}" cy="-3" r="3.5" fill="${W}"/>`).join("")}</g>`;
 const car=(x,y,s,c,fill=true)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-92,10 L-92,-8 Q-84,-13 -58,-15 L-32,-40 L34,-40 L60,-15 Q90,-12 96,0 L96,10 Z" fill="${fill?c:"none"}" stroke="${c}" stroke-width="3"${fill?"":' stroke-dasharray="8 6"'}/>${fill?`<polygon points="-26,-34 30,-34 48,-17 -40,-17" fill="${W}" opacity=".75"/>`:""}<circle cx="-56" cy="12" r="15" fill="${fill?D:"none"}" stroke="${c}" stroke-width="3"${fill?"":' stroke-dasharray="6 5"'}/><circle cx="60" cy="12" r="15" fill="${fill?D:"none"}" stroke="${c}" stroke-width="3"${fill?"":' stroke-dasharray="6 5"'}/></g>`;
@@ -505,7 +511,7 @@ const COB=[
  ()=>[grid(N,.07)+plane(220,80,.75,N,S)+`<rect x="56" y="138" width="70" height="80" rx="8" fill="${O}"/>`+ln(56,162,126,162,W,3)+ln(56,194,126,194,W,3)+`<path d="M150,206 c0,-14 10,-22 10,-30 c0,8 10,16 10,30 a10,10 0 0 1 -20,0 Z" fill="${O}"/><path d="M262,140 L312,154 L312,184 Q312,212 262,228 Q212,212 212,184 L212,154 Z" fill="none" stroke="${N}" stroke-width="4" stroke-dasharray="10 8"/>`+ln(222,146,302,222,O,5),OT],
  ()=>[grid(W,.06)+screen(120,70,160,100,W,N)+[["€",56,86],["£",344,86],["¥",56,176],["R$",344,176]].map(([t,x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${S}"/>`+tx(x,y+9,t,t.length>1?20:26,N,SS,"middle",' font-weight="700"')).join("")+tx(200,232,"$",30,O,SF)+ln(226,236,226,206,O,4)+arrowHead(226,202,O,-90),N],
  ()=>[grid(N,.07)+plane(214,80,.8,N,O)+`<rect x="56" y="160" width="62" height="50" rx="6" fill="${O}"/><path d="M68,160 L68,142 A19,19 0 0 1 106,142 L106,160" fill="none" stroke="${O}" stroke-width="7"/>`+tx(87,195,"$",26,W,SF)+[0,1,2,3].map(i=>`<rect x="${150+i*56}" y="160" width="46" height="50" fill="${W}" stroke="${N}" stroke-width="3"/><rect x="${150+i*56}" y="160" width="46" height="12" fill="${N}"/>`+ln(160+i*56,188,186+i*56,188,S,4)+ln(160+i*56,198,180+i*56,198,S,4)).join(""),BT]];
-const coPic=(i,cup)=>{const[body,bg]=(cup==="A"?COA:COB)[i](),lab="Week "+(i+1),w=i>=9?88:78;return svg(body+`<rect x="14" y="14" width="${w}" height="30" fill="${cup==="A"?O:S}"/>`+tx(14+w/2,35,lab,16,cup==="A"?W:N,SS,"middle",' font-weight="700"'),bg)};
+const coPic=(i,cup)=>{const[body0,bg0]=(cup==="A"?COA:COB)[i](),h=hueOf(i,cup),body=hued(body0,h),bg=hued(bg0,h),lab="Week "+(i+1),w=i>=9?88:78;return svg(body+`<rect x="14" y="14" width="${w}" height="30" fill="${h.d}"/>`+tx(14+w/2,35,lab,16,W,SS,"middle",' font-weight="700"'),bg)};
 /* lab pictures: drawn for this site, no logos */
 const sheetGrid=(x,y,cols,rows,cw,rh,c)=>{let g=`<rect x="${x}" y="${y}" width="${cols*cw}" height="${rows*rh}" fill="${W}" stroke="${c}" stroke-width="3"/><rect x="${x}" y="${y}" width="${cols*cw}" height="${rh}" fill="${c}"/>`;for(let i=1;i<cols;i++)g+=ln(x+i*cw,y,x+i*cw,y+rows*rh,c,1.5);for(let j=2;j<rows;j++)g+=ln(x,y+j*rh,x+cols*cw,y+j*rh,c,1.5);return g};
 const LABP=[
@@ -516,11 +522,11 @@ const labPic=i=>{const[body,bg]=LABP[i]();return svg(body+`<rect x="14" y="14" w
 const tileName=(name,cup,wk)=>{const a=cup==="A",fg=a?N:W,fs=name.length>14?36:name.length>9?44:54;return svg(grid(a?N:W,.07)+`<text x="30" y="62" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${a?"#b83a0a":S}">${wk}</text><text x="30" y="160" font-family="'Source Serif 4',Georgia,serif" font-size="${fs}" fill="${fg}">${esc(name)}</text><rect x="30" y="186" width="56" height="4" fill="${a?O:S}"/>`,a?OT:N)};
 const photo=()=>`<div style="width:100%;height:100%;background:${N};display:grid;place-items:center"><img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="" style="width:60%;height:auto;aspect-ratio:1;max-width:170px;object-fit:cover;border:5px solid #fff" loading="lazy"></div>`;
 
-const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";return `<${tag} class="card"${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}</div><div class="body"><span class="k">${esc(it.k)}</span><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`};
+const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";return `<${tag} class="card${it.hue?" hue":""}"${it.hue?` style="--h:${it.hue.b};--ht:${it.hue.t}"`:""}${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}</div><div class="body"><span class="k">${esc(it.k)}</span><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`};
 
 /* section content */
-const gameItems=(L,cup)=>L.map((g,i)=>({cat:cup==="A"?"ma":"cf",k:g[1],t:g[0],d:g[2],pic:gamePic(i,cup,i===L.length-1),href:cup==="A"?"#games":"#cfo"}));
-const coItems=(L,cup)=>L.map((c,i)=>({cat:"co",k:(cup==="A"?"137A, Profitability Cup":"137B, Hedge Cup")+" · Week "+(i+1),t:c[0],d:c[1],pic:coPic(i,cup),href:cup==="A"?"#co-137a":"#co-137b"}));
+const gameItems=(L,cup)=>L.map((g,i)=>({cat:cup==="A"?"ma":"cf",k:g[1],t:g[0],d:g[2],pic:gamePic(i,cup,i===L.length-1),hue:hueOf(i,cup),href:cup==="A"?"#games":"#cfo"}));
+const coItems=(L,cup)=>L.map((c,i)=>({cat:"co",k:(cup==="A"?"137A, Profitability Cup":"137B, Hedge Cup")+" · Week "+(i+1),t:c[0],d:c[1],pic:coPic(i,cup),hue:hueOf(i,cup),href:cup==="A"?"#co-137a":"#co-137b"}));
 const GA=gameItems(A,"A"),GB=gameItems(B,"B"),CoA=coItems(CA,"A"),CoB=coItems(CB,"B");
 const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:labPic(LABS.indexOf(l)),href:"#labs"}));
 const GuI=GUESTS.map(g=>({cat:"gu",k:g[0],t:g[1],d:g[2],pic:ART[g[3]](),href:"#guests"}));
