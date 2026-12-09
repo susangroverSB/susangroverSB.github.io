@@ -56,11 +56,6 @@ a{color:inherit}
 
 /* search */
 .find{margin-top:48px}
-.search{display:flex;align-items:center;border:1px solid #9aa3b0;background:#fff;min-height:64px;padding:0 18px}
-.search input{flex:1;border:0;outline:none;font:inherit;font-size:18px;color:var(--ink);background:transparent;min-height:60px}
-.search input::placeholder{color:#7a8391}
-.search:focus-within{outline:2px solid var(--navy);outline-offset:2px}
-.search svg{flex:none}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
 .filters p{width:100%;font-size:17px}
 .sel{position:relative}
@@ -87,10 +82,6 @@ a.card:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 /* sections */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px}
 .head .tag{font-size:18px;font-weight:600;color:var(--mute)}
-.idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}
-.idea div{border-top:3px solid var(--orange);padding-top:14px}
-.idea h3{margin-bottom:8px}
-.idea p{color:var(--mute);font-size:17px}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-top:30px}
 .tabs button{font:inherit;font-size:18px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;margin-bottom:-1px;cursor:pointer;color:var(--mute)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
@@ -161,9 +152,9 @@ footer .ct p+p{margin-top:8px}
 .base{border-top:1px solid #ffffff26;padding:18px 0 22px;font-size:14px;color:#c4cfdf;text-align:center}
 .bar{height:8px;background:var(--orange)}
 
-@media(max-width:980px){.cards,.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.idea{grid-template-columns:repeat(2,minmax(0,1fr))}.share{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.cards,.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.share{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.intro,.split{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:minmax(0,1fr)}.blk{grid-row:auto;grid-column:auto;margin-right:0}.photo,.quote{grid-column:auto}.photo{margin-top:0}.quote{padding:26px 0 0}.det{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){body{font-size:17px}.top{position:static}.top .wrap{flex-wrap:wrap;padding-top:10px;min-height:0}.links{width:100%;padding-bottom:4px;flex-wrap:wrap;gap:0 18px}.links a{font-size:16px;padding:6px 0}.cards,.cards.four,.idea,.share,.wb{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:repeat(2,minmax(0,1fr))}.sel select{min-width:0;width:100%}.sel{width:100%}footer .wrap{grid-template-columns:minmax(0,1fr)}.stats strong{font-size:38px}}
+@media(max-width:640px){body{font-size:17px}.top{position:static}.top .wrap{flex-wrap:wrap;padding-top:10px;min-height:0}.links{width:100%;padding-bottom:4px;flex-wrap:wrap;gap:0 18px}.links a{font-size:16px;padding:6px 0}.cards,.cards.four,.share,.wb{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:repeat(2,minmax(0,1fr))}.sel select{min-width:0;width:100%}.sel{width:100%}footer .wrap{grid-template-columns:minmax(0,1fr)}.stats strong{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -198,16 +189,11 @@ footer .ct p+p{margin-top:8px}
       </div>
     </div>
 
-    <div class="find" role="search">
-      <label class="vh" for="q">Search this site</label>
-      <div class="search">
-        <input id="q" type="search" placeholder="Search by game, company, chapter or keyword" autocomplete="off">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="12.5" cy="12.5" r="9" fill="none" stroke="#1b1f27" stroke-width="2"/><path d="M19 19l8 8" stroke="#1b1f27" stroke-width="2" stroke-linecap="round"/></svg>
-      </div>
-      <div class="filters">
+    <div class="find">
+      <div class="filters" style="margin-top:0">
         <p>Filter by:</p>
         <div class="sel"><label class="vh" for="cat">Category</label><select id="cat"></select></div>
-        <button class="clear" id="clr" type="button" hidden>Clear search</button>
+        <button class="clear" id="clr" type="button" hidden>Show all</button>
       </div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
@@ -219,12 +205,7 @@ footer .ct p+p{margin-top:8px}
   <div class="wrap">
     <h2>Two cups, one path</h2>
     <p class="lede">Students take 137A and then 137B, so by the second quarter they already know the format and can play harder. Each Cup runs all quarter: a short game ends most class days, a formula picks the winner, and the points add up.</p>
-    <div class="idea">
-      <div><h3>Everyone decides</h3><p>Each student writes an answer before the team talks. Nobody sits out a round.</p></div>
-      <div><h3>Real companies, simple numbers</h3><p>Small made-up firms keep the math clean. A real company each week carries the headlines.</p></div>
-      <div><h3>A season, not a quiz</h3><p>Top team earns 10 Cup points, last team 1. Finals count double, and teams track the standings every Friday.</p></div>
-      <div><h3>Everyone earns something</h3><p>Extra credit goes by team rank and attendance, so a mid-table team still plays hard to the last game.</p></div>
-    </div>
+    <div class="cards four" id="ideaCards"></div>
   </div>
 </section>
 
@@ -450,7 +431,10 @@ docs:()=>svg(grid(N,.06)+`<rect x="150" y="40" width="150" height="180" fill="#c
 door:()=>svg(`<rect x="0" y="170" width="400" height="80" fill="#ffd9bf"/><circle cx="200" cy="170" r="54" fill="${O}"/>`+[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(1+i/6);return `<line x1="${200+70*Math.cos(a)}" y1="${170+70*Math.sin(a)}" x2="${200+92*Math.cos(a)}" y2="${170+92*Math.sin(a)}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`}).join("")+`<line x1="0" y1="170" x2="400" y2="170" stroke="${N}" stroke-width="4"/><rect x="30" y="196" width="120" height="6" fill="${N}" opacity=".3"/><rect x="250" y="214" width="120" height="6" fill="${N}" opacity=".3"/>`,OT),
 mic:()=>svg(grid(W,.07)+`<rect x="176" y="40" width="48" height="96" rx="24" fill="${W}"/><path d="M152 110 a48 48 0 0 0 96 0" fill="none" stroke="${S}" stroke-width="7"/><line x1="200" y1="158" x2="200" y2="196" stroke="${S}" stroke-width="7"/><line x1="166" y1="200" x2="234" y2="200" stroke="${S}" stroke-width="7" stroke-linecap="round"/>`+[60,82,104].map(y=>`<line x1="186" y1="${y}" x2="214" y2="${y}" stroke="${N}" stroke-opacity=".35" stroke-width="3"/>`).join(""),N),
 scale:()=>svg(grid(N,.07)+`<line x1="200" y1="46" x2="200" y2="200" stroke="${N}" stroke-width="7"/><line x1="110" y1="74" x2="290" y2="74" stroke="${N}" stroke-width="7" stroke-linecap="round"/><rect x="160" y="196" width="80" height="12" fill="${N}"/><path d="M110 74 L80 140 H140Z" fill="none" stroke="${N}" stroke-width="3"/><path d="M290 74 L260 140 H320Z" fill="none" stroke="${N}" stroke-width="3"/><path d="M76 140 a34 18 0 0 0 68 0z" fill="${O}"/><path d="M256 140 a34 18 0 0 0 68 0z" fill="${S}"/><circle cx="200" cy="46" r="9" fill="${O}"/>`,OT),
-ask:()=>svg(grid(N,.06)+`<circle cx="200" cy="118" r="70" fill="${N}"/><text x="200" y="152" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-size="100" fill="${W}">?</text><circle cx="290" cy="64" r="18" fill="${O}"/><circle cx="112" cy="190" r="12" fill="${S}"/>`,BT)
+ask:()=>svg(grid(N,.06)+`<circle cx="200" cy="118" r="70" fill="${N}"/><text x="200" y="152" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-size="100" fill="${W}">?</text><circle cx="290" cy="64" r="18" fill="${O}"/><circle cx="112" cy="190" r="12" fill="${S}"/>`,BT),
+vote:()=>svg(grid(N,.06)+[[70,60,-6],[160,48,3],[250,62,-2]].map(([x,y,r],i)=>`<g transform="rotate(${r} ${x+40} ${y+65})"><rect x="${x}" y="${y}" width="80" height="120" fill="${W}" stroke="${N}" stroke-width="2"/><rect x="${x+14}" y="${y+18}" width="52" height="7" fill="${N}" opacity=".3"/><rect x="${x+14}" y="${y+34}" width="36" height="7" fill="${N}" opacity=".3"/><rect x="${x+14}" y="${y+62}" width="22" height="22" fill="none" stroke="${N}" stroke-width="2"/><path d="M${x+17} ${y+72} l7 8 l14 -18" fill="none" stroke="${i==1?O:S}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`).join(""),OT),
+table:()=>{let b=`<rect x="60" y="34" width="280" height="28" fill="${O}"/><text x="76" y="54" font-family="'Source Sans 3',Arial,sans-serif" font-size="15" font-weight="700" fill="${W}">STANDINGS</text>`;[46,38,31,27,22,15].forEach((p,i)=>{const y=62+i*27;b+=`<rect x="60" y="${y}" width="280" height="27" fill="${i%2?"#16365f":"#11305a"}"/><text x="76" y="${y+19}" font-family="'Source Sans 3',Arial,sans-serif" font-size="15" fill="${W}">${i+1}</text><rect x="104" y="${y+10}" width="${150-i*14}" height="7" fill="${W}" opacity=".35"/><text x="324" y="${y+19}" text-anchor="end" font-family="'Source Sans 3',Arial,sans-serif" font-size="15" font-weight="700" fill="${i==0?O:S}">${p}</text>`});return svg(grid(W,.06)+b,N)},
+podium:()=>svg(grid(N,.07)+[[150,110,"1",O],[50,75,"2",N],[250,50,"3",S]].map(([x,h,n,c])=>`<rect x="${x}" y="${210-h}" width="100" height="${h}" fill="${c}"/><text x="${x+50}" y="${210-h+40}" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-size="34" fill="${W}">${n}</text><circle cx="${x+50}" cy="${210-h-22}" r="16" fill="${N}" opacity=".85"/>`).join("")+`<line x1="30" y1="210" x2="370" y2="210" stroke="${N}" stroke-width="3"/>`,OT)
 };
 const tileNum=(n,cup,fin)=>{const a=cup==="A",bg=fin?N:a?OT:BT,fg=fin?W:a?"#b83a0a":N,acc=a?O:S;return svg(grid(fin?W:N,.07)+`<circle cx="340" cy="190" r="26" fill="${acc}"/><text x="34" y="196" font-family="'Source Serif 4',Georgia,serif" font-size="${fin?96:150}" fill="${fg}">${fin?"Finals":n}</text><text x="34" y="56" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${fin?W:N}" opacity=".85">${a?"Margin Cup":"CFO Cup"}${fin?"":" · Game"}</text>`,bg)};
 const tileName=(name,cup,wk)=>{const a=cup==="A",fg=a?N:W,fs=name.length>14?36:name.length>9?44:54;return svg(grid(a?N:W,.07)+`<text x="30" y="62" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${a?"#b83a0a":S}">${wk}</text><text x="30" y="160" font-family="'Source Serif 4',Georgia,serif" font-size="${fs}" fill="${fg}">${esc(name)}</text><rect x="30" y="186" width="56" height="4" fill="${a?O:S}"/>`,a?OT:N)};
@@ -465,6 +449,8 @@ const GA=gameItems(A,"A"),GB=gameItems(B,"B"),CoA=coItems(CA,"A"),CoB=coItems(CB
 const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:tileName(l[0],"A","Lab"),href:"#labs"}));
 const GuI=GUESTS.map(g=>({cat:"gu",k:g[0],t:g[1],d:g[2],pic:ART[g[3]](),href:"#guests"}));
 const ShI=SHARE.map(s=>({cat:"in",k:"For instructors",t:s[0],d:s[1],pic:ART.docs(),href:"#instructors"}));
+const IDEA=[["Everyone decides","Each student writes an answer before the team talks. Nobody sits out a round.","vote"],["Real companies, simple numbers","Small made-up firms keep the math clean. A real company each week carries the headlines.","line"],["A season, not a quiz","Top team earns 10 Cup points, last team 1. Finals count double, and teams track the standings every Friday.","table"],["Everyone earns something","Extra credit goes by team rank and attendance, so a mid-table team still plays hard to the last game.","podium"]];
+const IdI=IDEA.map(x=>({cat:"te",k:"The idea",t:x[0],d:x[1],pic:ART[x[2]](),href:"#idea"}));
 const SECTIONS=[
 {cat:"te",k:"Teaching approach",t:"Two cups, one path",pic:ART.paths(),href:"#idea"},
 {cat:"ma",k:"Econ 137A · Managerial accounting",t:"The Margin Cup: eleven team games",pic:ART.bars(),href:"#games"},
@@ -484,20 +470,20 @@ document.getElementById("coA").innerHTML=CoA.map(it=>card(it,false)).join("");
 document.getElementById("coB").innerHTML=CoB.map(it=>card(it,false)).join("");
 document.getElementById("labCards").innerHTML=LabI.map(it=>card(it,false)).join("");
 document.getElementById("guestCards").innerHTML=GuI.map(it=>card(it,false)).join("");
+document.getElementById("ideaCards").innerHTML=IdI.map(it=>card(it,false)).join("");
 
 /* search and filter */
 const CATS=[["all","All topics"],["te","Teaching approach"],["ma","Margin Cup games"],["cf","CFO Cup games"],["co","Companies of the week"],["cs","Case studies and labs"],["gu","Guests"],["in","For instructors"],["ab","About"]];
-const cat=document.getElementById("cat"),q=document.getElementById("q"),hub=document.getElementById("hub"),count=document.getElementById("count"),clr=document.getElementById("clr");
+const cat=document.getElementById("cat"),hub=document.getElementById("hub"),count=document.getElementById("count"),clr=document.getElementById("clr");
 cat.innerHTML=CATS.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
-const EVERYTHING=[...SECTIONS,...GA,...GB,...CoA,...CoB,...LabI,...GuI,...ShI];
-const run=()=>{const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=cat.value;
- const hit=it=>words.every(w=>(it.k+" "+it.t+" "+(it.d||"")).toLowerCase().includes(w));
- const list=(!words.length&&c==="all")?SECTIONS:EVERYTHING.filter(it=>(c==="all"||it.cat===c)&&hit(it));
- clr.hidden=!words.length&&c==="all";
- count.textContent=list.length?`Displaying 1 - ${list.length} of ${list.length} results`:"No results. Try another word or category.";
+const EVERYTHING=[...SECTIONS,...IdI,...GA,...GB,...CoA,...CoB,...LabI,...GuI,...ShI];
+const run=()=>{const c=cat.value;
+ const list=c==="all"?SECTIONS:EVERYTHING.filter(it=>it.cat===c);
+ clr.hidden=c==="all";
+ count.textContent=list.length?`Displaying 1 - ${list.length} of ${list.length} results`:"No results. Try another category.";
  hub.innerHTML=list.map(it=>card(it)).join("");};
-q.addEventListener("input",run);cat.addEventListener("change",run);
-clr.addEventListener("click",()=>{q.value="";cat.value="all";run();q.focus()});
+cat.addEventListener("change",run);
+clr.addEventListener("click",()=>{cat.value="all";run();cat.focus()});
 run();
 
 /* company tabs */
