@@ -91,6 +91,7 @@ a.card:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 .ticks li{padding-left:22px;border-left:3px solid var(--sky)}
 .ticks b{display:block;font-size:19px}
 .ticks span{color:var(--mute);font-size:17px}
+.pastg{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px;border-top:1px solid var(--line)}.pastg li{padding:16px 0 16px 18px;border-bottom:1px solid var(--line);position:relative}.pastg li::before{content:"";position:absolute;left:0;top:25px;width:8px;height:8px;background:var(--orange)}.pastg b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:21px;line-height:1.3}.pastg a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}.pastg span{display:block;color:var(--mute);font-size:16px;line-height:1.45;margin-top:2px}
 .panel{background:#fff;border:1px solid var(--line);padding:26px}
 .panel h3{margin-bottom:14px}
 .parts{display:grid;gap:14px}
@@ -275,6 +276,10 @@ footer .ct p+p{margin-top:8px}
     <h2>People who do this for a living</h2>
     <p class="lede">Guest days run as interviews. Teams send questions in advance, the class asks them, and the guest picks the best one, which earns a bonus Cup point.</p>
     <div class="cards" id="guestCards"></div>
+    <div class="sub" id="past-guests">
+      <h3 style="font-size:32px">Past guests</h3>
+      <ul class="pastg"><li><b>Tom Rogers</b><span>Former Head of Tax, Apple</span></li><li><b>Tim Eaton</b><span>CFO, AppFolio</span></li><li><b>Brett Tighe</b><span>CFO, Okta</span></li><li><b><a href="https://www.linkedin.com/in/michaeljbyron/" target="_blank" rel="noopener">Mike Byron</a></b><span>Director of Financial Reporting and Compliance, NVIDIA</span></li><li><b><a href="https://www.linkedin.com/in/jim-brewer-68950919/" target="_blank" rel="noopener">Jim Brewer</a></b><span>Trusted Client Advisor and Tax Partner, PwC</span></li><li><b><a href="https://newsroom.bankofamerica.com/content/newsroom/executive-bios/tom-scrivener" target="_blank" rel="noopener">Tom Scrivener</a></b><span>Chief Operations Executive and Head of Global Operations, Bank of America (UCSB alum)</span></li><li><b><a href="https://www.linkedin.com/in/markzanoli/" target="_blank" rel="noopener">Mark Zanoli</a></b><span>Global Chairman, Barclays Investment Bank (UCSB alum)</span></li><li><b><a href="https://www.linkedin.com/in/francesca-mazzoleni/" target="_blank" rel="noopener">Francesca Mazzoleni</a></b><span>Senior Managing Director, Accenture</span></li><li><b>George Tharakan</b><span>CEO, Alamar Capital</span></li><li><b><a href="https://www.linkedin.com/in/blakewarner/" target="_blank" rel="noopener">Blake Warner</a></b><span>CEO, Silicon Valley Partners</span></li><li><b>Dave Wolinski</b><span>Athena</span></li><li><b><a href="https://www.linkedin.com/in/jeff-yamin-a31208/" target="_blank" rel="noopener">Jeff Yamin</a></b><span>Hedge fund portfolio manager, Balyasny Asset Management</span></li><li><b><a href="https://www.linkedin.com/in/kevin-kaseff-882a3171/" target="_blank" rel="noopener">Kevin Kaseff</a></b><span>President, Titan SenQuest Management, Inc.</span></li><li><b><a href="https://www.linkedin.com/in/rodscherba/" target="_blank" rel="noopener">Rod Scherba</a></b><span>Newmark Cornish &amp; Carey</span></li><li><b><a href="https://www.linkedin.com/in/susan-kempler/" target="_blank" rel="noopener">Susan Kempler</a></b><span>Managing Director, Portfolio Manager, Nuveen</span></li><li><b><a href="https://www.linkedin.com/in/jasonmvaldez/" target="_blank" rel="noopener">Jason Valdez</a></b><span>Financial Services &amp; Fintech Strategy &amp; Operations Consultant; UCSB DIG Board Member</span></li></ul>
+    </div>
   </div>
 </section>
 
@@ -321,9 +326,9 @@ footer .ct p+p{margin-top:8px}
       <div><h4>Contact details</h4><p><a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a></p></div>
       <div><h4>Courses</h4><p>Econ 137A, Managerial Accounting</p><p>Econ 137B, Performance, Risk and Corporate Finance</p></div>
     </div>
-    <div class="open" id="open-house">
+    <div class="open" id="winter-2027">
       <div class="in">
-      <h2>Open house: Winter 2027</h2>
+      <h2>My teaching, Winter 2027</h2>
       <p style="margin-top:14px">I didn&#39;t start out as a teacher. I started as an analyst at a bank in Lugano, then worked as an auditor for Deloitte in Los Angeles and Milan, as Country Controller for JP Morgan in Italy, with family offices managing their portfolios, and as Director of Finance for a fund that financed solar projects in Africa and Asia. In every one of those jobs, the people who did well weren&#39;t the ones who knew the most rules. They were the ones who could look at a page of numbers and say what decision it pointed to. That is what I try to teach.</p>
       <h3>How I teach</h3>
       <p>I run each class as a season. Most class days end with a team game, every student writes an answer before the team talks, and the points add up to a Cup by March. Each week opens with a real company and one question worth arguing about, and we come back to it at the end of the week to see who changed their mind. A Friday email carries the standings and a challenge. A few of these habits I borrowed from Aswath Damodaran, who has shown for years that teaching in the open works.</p>
@@ -353,7 +358,7 @@ footer .ct p+p{margin-top:8px}
   <div class="wrap">
     <div><a class="mark" href="#top"><span class="sq" aria-hidden="true">SG</span><span><b>Susan Grover</b><small>Profitability Cup · Hedge Cup</small></span></a></div>
     <nav aria-label="Footer, courses"><a href="#idea">The idea</a><a href="#games">Profitability Cup games</a><a href="#cfo">Hedge Cup games</a><a href="#companies">Companies of the week</a></nav>
-    <nav aria-label="Footer, more"><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#open-house">Open house</a></nav>
+    <nav aria-label="Footer, more"><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#winter-2027">Winter 2027</a></nav>
     <div class="ct"><p>Econ 137A and 137B, Department of Economics, UC Santa Barbara</p><p><a href="https://econ.ucsb.edu/people/lecturers/susan-grover">Faculty profile</a><a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a></p></div>
   </div>
   <div class="base">Profitability Cup · Hedge Cup · Econ 137A and 137B, UC Santa Barbara</div>
@@ -498,6 +503,13 @@ const COB=[
  ()=>[grid(W,.06)+screen(120,70,160,100,W,N)+[["€",56,86],["£",344,86],["¥",56,176],["R$",344,176]].map(([t,x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${S}"/>`+tx(x,y+9,t,t.length>1?20:26,N,SS,"middle",' font-weight="700"')).join("")+tx(200,232,"$",30,O,SF)+ln(226,236,226,206,O,4)+arrowHead(226,202,O,-90),N],
  ()=>[grid(N,.07)+plane(214,80,.8,N,O)+`<rect x="56" y="160" width="62" height="50" rx="6" fill="${O}"/><path d="M68,160 L68,142 A19,19 0 0 1 106,142 L106,160" fill="none" stroke="${O}" stroke-width="7"/>`+tx(87,195,"$",26,W,SF)+[0,1,2,3].map(i=>`<rect x="${150+i*56}" y="160" width="46" height="50" fill="${W}" stroke="${N}" stroke-width="3"/><rect x="${150+i*56}" y="160" width="46" height="12" fill="${N}"/>`+ln(160+i*56,188,186+i*56,188,S,4)+ln(160+i*56,198,180+i*56,198,S,4)).join(""),BT]];
 const coPic=(i,cup)=>{const[body,bg]=(cup==="A"?COA:COB)[i](),lab="Week "+(i+1),w=i>=9?88:78;return svg(body+`<rect x="14" y="14" width="${w}" height="30" fill="${cup==="A"?O:S}"/>`+tx(14+w/2,35,lab,16,cup==="A"?W:N,SS,"middle",' font-weight="700"'),bg)};
+/* lab pictures: drawn for this site, no logos */
+const sheetGrid=(x,y,cols,rows,cw,rh,c)=>{let g=`<rect x="${x}" y="${y}" width="${cols*cw}" height="${rows*rh}" fill="${W}" stroke="${c}" stroke-width="3"/><rect x="${x}" y="${y}" width="${cols*cw}" height="${rh}" fill="${c}"/>`;for(let i=1;i<cols;i++)g+=ln(x+i*cw,y,x+i*cw,y+rows*rh,c,1.5);for(let j=2;j<rows;j++)g+=ln(x,y+j*rh,x+cols*cw,y+j*rh,c,1.5);return g};
+const LABP=[
+ ()=>[grid(N,.07)+sheetGrid(40,60,4,6,44,24,N)+[0,1,2,3].map(j=>`<rect x="${92}" y="${92+j*24}" width="${28-j*4}" height="8" fill="${S}"/><rect x="${136}" y="${92+j*24}" width="${22+j*3}" height="8" fill="${S}"/><rect x="${180}" y="${92+j*24}" width="${26}" height="8" fill="${O}"/>`).join("")+`<circle cx="232" cy="190" r="26" fill="${O}"/><polyline points="219,190 229,200 246,180" fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+car(320,140,.62,N),OT],
+ ()=>[grid(N,.07)+`<ellipse cx="200" cy="168" rx="150" ry="40" fill="${N}"/><ellipse cx="200" cy="160" rx="150" ry="40" fill="#1d4a8a"/>`+[[88,104],[200,96],[312,104]].map(([x,y])=>`<rect x="${x-22}" y="${y-38}" width="44" height="44" rx="10" fill="${N}"/>`).join("")+`<rect x="186" y="140" width="28" height="26" rx="3" fill="${W}"/><rect x="183" y="134" width="34" height="8" rx="3" fill="${W}"/>`+`<circle cx="104" cy="160" r="15" fill="${S}"/><polyline points="96,160 102,166 112,153" fill="none" stroke="${N}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="296" cy="160" r="15" fill="${O}"/>`+ln(289,153,303,167,W,4)+ln(303,153,289,167,W,4)+`<path d="M230,180 q20,14 40,0" fill="none" stroke="${W}" stroke-width="4"/>`+arrowHead(272,179,W,-30),BT],
+ ()=>[grid(N,.07)+`<g transform="rotate(-18 130 150)"><rect x="50" y="118" width="160" height="64" rx="32" fill="#e9d9b8" stroke="${N}" stroke-width="4"/><path d="M178,118 q16,32 0,64" fill="none" stroke="${N}" stroke-width="3"/><rect x="50" y="118" width="96" height="64" rx="32" fill="#c9cfd8" stroke="${N}" stroke-width="4"/><path d="M78,124 l10,52 M98,122 l10,56 M118,124 l8,52" stroke="${W}" stroke-width="3"/></g>`+`<polygon points="262,104 330,72 398,104" fill="${N}" transform="translate(-30 0)"/><rect x="246" y="104" width="108" height="94" fill="${N}"/><rect x="262" y="120" width="30" height="26" fill="${W}" opacity=".8"/><rect x="306" y="140" width="32" height="58" fill="${O}"/>`+ln(232,212,380,212,N,3)+`<circle cx="230" cy="70" r="20" fill="${O}"/>`+tx(230,78,"$",22,W,SF),OT]];
+const labPic=i=>{const[body,bg]=LABP[i]();return svg(body+`<rect x="14" y="14" width="56" height="30" fill="${O}"/>`+tx(42,35,"Lab",16,W,SS,"middle",' font-weight="700"'),bg)};
 const tileName=(name,cup,wk)=>{const a=cup==="A",fg=a?N:W,fs=name.length>14?36:name.length>9?44:54;return svg(grid(a?N:W,.07)+`<text x="30" y="62" font-family="'Source Sans 3',Arial,sans-serif" font-size="22" font-weight="600" fill="${a?"#b83a0a":S}">${wk}</text><text x="30" y="160" font-family="'Source Serif 4',Georgia,serif" font-size="${fs}" fill="${fg}">${esc(name)}</text><rect x="30" y="186" width="56" height="4" fill="${a?O:S}"/>`,a?OT:N)};
 const photo=()=>`<div style="width:100%;height:100%;background:${N};display:grid;place-items:center"><img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="" style="width:60%;height:auto;aspect-ratio:1;max-width:170px;object-fit:cover;border:5px solid #fff" loading="lazy"></div>`;
 
@@ -507,7 +519,7 @@ const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";return `<${tag
 const gameItems=(L,cup)=>L.map((g,i)=>({cat:cup==="A"?"ma":"cf",k:g[1],t:g[0],d:g[2],pic:gamePic(i,cup,i===L.length-1),href:cup==="A"?"#games":"#cfo"}));
 const coItems=(L,cup)=>L.map((c,i)=>({cat:"co",k:(cup==="A"?"137A, Profitability Cup":"137B, Hedge Cup")+" · Week "+(i+1),t:c[0],d:c[1],pic:coPic(i,cup),href:cup==="A"?"#co-137a":"#co-137b"}));
 const GA=gameItems(A,"A"),GB=gameItems(B,"B"),CoA=coItems(CA,"A"),CoB=coItems(CB,"B");
-const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:tileName(l[0],"A","Lab"),href:"#labs"}));
+const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:labPic(LABS.indexOf(l)),href:"#labs"}));
 const GuI=GUESTS.map(g=>({cat:"gu",k:g[0],t:g[1],d:g[2],pic:ART[g[3]](),href:"#guests"}));
 const ShI=SHARE.map(s=>({cat:"in",k:"For instructors",t:s[0],d:s[1],pic:ART.docs(),href:"#instructors"}));
 const IDEA=[["Everyone decides","Each student writes an answer before the team talks. Nobody sits out a round.","vote"],["Real companies, simple numbers","Small made-up firms keep the math clean. A real company each week carries the headlines.","line"],["A season, not a quiz","Top team earns 10 Cup points, last team 1. Finals count double, and teams track the standings every Friday.","table"],["Everyone earns something","Extra credit goes by team rank and attendance, so a mid-table team still plays hard to the last game.","podium"]];
@@ -523,7 +535,7 @@ const SECTIONS=[
 {cat:"te",k:"Teaching approach",t:"AI case studies, in class",pic:ART.net(),href:"#ai"},
 {cat:"in",k:"For instructors",t:"For other instructors",pic:ART.docs(),href:"#instructors"},
 {cat:"ab",k:"About",t:"About Susan Grover",pic:photo(),href:"#bio"},
-{cat:"ab",k:"About",t:"Open house: Winter 2027",pic:ART.door(),href:"#open-house"}];
+{cat:"ab",k:"About",t:"My teaching, Winter 2027",pic:ART.door(),href:"#winter-2027"}];
 
 document.getElementById("gA").innerHTML=GA.map(it=>card(it,false)).join("");
 document.getElementById("gB").innerHTML=GB.map(it=>card(it,false)).join("");
