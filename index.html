@@ -397,7 +397,7 @@ h3,.card h3{font-weight:700}
     <nav aria-label="Footer, more"><a href="#cases">Case studies</a><a href="#guests">Guests</a><a href="#instructors">For instructors</a><a href="#winter-2027">Winter 2027</a></nav>
     <div class="ct"><p>Econ 137A and 137B, Department of Economics, UC Santa Barbara</p><p><a href="https://econ.ucsb.edu/people/lecturers/susan-grover">Faculty profile</a><a href="mailto:susangrover@ucsb.edu">susangrover@ucsb.edu</a></p></div>
   </div>
-  <p class="credits">Photos from <a href="https://unsplash.com">Unsplash</a>, free to use under the Unsplash License, by Lena Kestler, Jakub Żerdzicki, Ant Rozetsky, Ryan Waring, Oliver Roos, Bank Phrom, Steven Lelham, Wendell Adriel L.S., Mike Meyers, Frames For Your Heart, Giorgio Trovato, Hassan Pasha, Glen Carrie, Carlos Muza, Toni Pomar, Kyle Glenn, Leo_Visions, David Vives, Felix Mooneeram, Adam Śmigielski, Ibrahim Boran, Florian Cordier, Ross Parmly, CHUTTERSNAP, Louis Reed, Krists Luhaers, Ruchindra Gunasekara, RoseBox, Taylor Vick, Fahmi Fakhrudin, Jonas Leupe, Snappr, Mathias Reding, C D-X, Capricorn song, Howard Bouchevereau, Minh Pham, Mathieu Stern, Tony Marinescu, Merve Sensoy, Pylz Works, Luka Slapnicar, Ariel, Berke Citak, Markus Spiske, Sean Pollock, Cht Gsml, Lukas Blazek, Miguel Henriques, Igor Omilaev, Camilo Rueda López and Vitaly Gariev.</p>
+  <p class="credits">Photos from <a href="https://unsplash.com">Unsplash</a>, free to use under the Unsplash License, by Lena Kestler, Jakub Żerdzicki, Ant Rozetsky, Ryan Waring, Oliver Roos, Bank Phrom, Steven Lelham, Wendell Adriel L.S., Mike Meyers, Frames For Your Heart, Giorgio Trovato, Hassan Pasha, Glen Carrie, Carlos Muza, Toni Pomar, Kyle Glenn, Leo_Visions, David Vives, Felix Mooneeram, Adam Śmigielski, Ibrahim Boran, Florian Cordier, Ross Parmly, CHUTTERSNAP, Louis Reed, Krists Luhaers, Ruchindra Gunasekara, RoseBox, Taylor Vick, Fahmi Fakhrudin, Jonas Leupe, Snappr, Mathias Reding, C D-X, Capricorn song, Howard Bouchevereau, Minh Pham, Mathieu Stern, Tony Marinescu, Merve Sensoy, Pylz Works, Luka Slapnicar, Ariel, Berke Citak, Markus Spiske, Sean Pollock, Cht Gsml, Lukas Blazek, Miguel Henriques, Igor Omilaev, Camilo Rueda López, Vitaly Gariev, Dylan Gillis, Invest Europe, Element5 Digital and George Pisarevsky.</p>
   <div class="base">Profitability Cup · Hedge Cup · Econ 137A and 137B, UC Santa Barbara</div>
 </footer>
 <div class="bar"></div>
@@ -418,7 +418,7 @@ const A=[
 ["Profitability Cup Finals","Whole course","A final-exam-style team quiz for double points."]];
 const B=[
 ["Strategy Day","Ch 12 · Scorecard and SWOT","Sort facts about Nike, Chipotle, Lululemon and Nintendo into a SWOT, then build a bank scorecard without falling into its traps."],
-["Paper Airplane Factory","Ch 9 · Flexible budgets","Build a small LEGO model from a bill of materials against a budget, then explain every variance."],
+["LEGO Car Factory","Ch 9 · Flexible budgets","Build LEGO cars on an assembly line against a budget, then explain every variance."],
 ["Sandbagging","Ch 10 · Budgets and incentives","Set sales targets when your own bonus depends on hitting them."],
 ["ROI Trap Draft","Ch 11 · ROI and residual income","Run Disney's parks and pick which projects to fund when managers are paid on ROI."],
 ["Transfer Price War Room","Ch 11 · Transfer pricing","Negotiate a price between divisions in two tax countries. An IRS auditor checks it."],
@@ -565,7 +565,7 @@ const LabI=LABS.map(l=>({cat:"cs",k:"Spreadsheet lab, 137A",t:l[0],d:l[1],pic:la
 const GuI=GUESTS.map(g=>({cat:"gu",k:g[0],t:g[1],d:g[2],pic:ART[g[3]](),href:"#guests"}));
 const ShI=SHARE.map(s=>({cat:"in",k:"For instructors",t:s[0],d:s[1],pic:ART.docs(),href:"#instructors"}));
 const IDEA=[["Everyone decides","Each student writes an answer before the team talks. Nobody sits out a round.","vote"],["Real companies, simple numbers","Small made-up firms keep the math clean. A real company each week carries the headlines.","line"],["A season, not a quiz","Top team earns 10 Cup points, last team 1. Finals count double, and teams track the standings every Friday.","table"],["Everyone earns something","Extra credit goes by team rank and attendance, so a mid-table team still plays hard to the last game.","podium"]];
-const IdI=IDEA.map(x=>({cat:"te",k:"The idea",t:x[0],d:x[1],pic:ART[x[2]](),href:"#idea"}));
+const IdI=IDEA.map((x,i)=>({cat:"te",k:"The idea",t:x[0],d:x[1],pic:`<img src="photos/i${i}.jpg" alt="" loading="lazy" width="800" height="500">`,photo:true,href:"#idea"}));
 const SECTIONS=[
 {cat:"te",k:"Teaching approach",t:"Two cups, one path",pic:`<img src="photos/s0.jpg" alt="" loading="lazy" width="800" height="500">`,photo:true,href:"#idea"},
 {cat:"ma",k:"Econ 137A · Managerial accounting",t:"The Profitability Cup: eleven team games",pic:`<img src="photos/s1.jpg" alt="" loading="lazy" width="800" height="500">`,photo:true,href:"#games"},
