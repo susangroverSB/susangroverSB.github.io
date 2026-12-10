@@ -183,11 +183,11 @@ h3,.card h3{font-weight:700}
 .share b,.det h4{font-weight:700}
 
 /* stock-photo cards: full photo, navy label box, navy and gold frame */
-.card.photo{background:#fff;border:1px solid var(--navy);border-bottom:5px solid var(--orange)}
-.card.photo .pic{position:relative;background:var(--navy)}
-.card.photo .pic img{object-fit:cover}
-.card.photo .tag{position:absolute;left:0;bottom:0;max-width:88%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;line-height:1.35;padding:8px 14px 8px 12px;border-left:4px solid var(--orange)}
-.card.photo .body,.grey .card.photo .body{padding:16px 18px 22px;background:#fff}
+.card.pcard{background:#fff;border:1px solid var(--navy);border-bottom:5px solid var(--orange)}
+.card.pcard .pic{position:relative;background:var(--navy)}
+.card.pcard .pic img{object-fit:cover}
+.card.pcard .tag{position:absolute;left:0;bottom:0;max-width:88%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;line-height:1.35;padding:8px 14px 8px 12px;border-left:4px solid var(--orange)}
+.card.pcard .body,.grey .card.pcard .body{padding:16px 18px 22px;background:#fff}
 .credits{max-width:1200px;margin:0 auto;padding:0 24px 22px;font-size:13.5px;color:#b9c6d8;line-height:1.5}
 .credits a{color:#fff}
 </style>
@@ -555,7 +555,7 @@ const labPic=i=>{const[body,bg]=LABP[i]();return svg(body+`<rect x="14" y="14" w
 const tileName=(name,cup,wk)=>{const a=cup==="A",fg=a?N:W,fs=name.length>14?36:name.length>9?44:54;return svg(grid(a?N:W,.07)+`<text x="30" y="62" font-family="Lato,Arial,sans-serif" font-size="22" font-weight="600" fill="${a?"#003660":S}">${wk}</text><text x="30" y="160" font-family="Lato,Georgia,serif" font-size="${fs}" fill="${fg}">${esc(name)}</text><rect x="30" y="186" width="56" height="4" fill="${a?O:S}"/>`,a?OT:N)};
 const photo=()=>`<div style="width:100%;height:100%;background:${N};display:grid;place-items:center"><img src="https://econ.ucsb.edu/sites/default/files/styles/medium_square/public/2020-10/susan-grover.jpg" alt="" style="width:60%;height:auto;aspect-ratio:1;max-width:170px;object-fit:cover;border:5px solid #fff" loading="lazy"></div>`;
 
-const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";if(it.photo)return `<${tag} class="card photo"${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}<span class="tag">${esc(it.k)}</span></div><div class="body"><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`;return `<${tag} class="card${it.hue?" hue":""}"${it.hue?` style="--h:${it.hue.b};--ht:${it.hue.t}"`:""}${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}</div><div class="body"><span class="k">${esc(it.k)}</span><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`};
+const card=(it,link=true)=>{const tag=link&&it.href?"a":"article";if(it.photo)return `<${tag} class="card pcard"${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}<span class="tag">${esc(it.k)}</span></div><div class="body"><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`;return `<${tag} class="card${it.hue?" hue":""}"${it.hue?` style="--h:${it.hue.b};--ht:${it.hue.t}"`:""}${tag==="a"?` href="${it.href}"`:""}><div class="pic">${it.pic}</div><div class="body"><span class="k">${esc(it.k)}</span><h3>${esc(it.t)}</h3>${it.d?`<p>${esc(it.d)}</p>`:""}</div></${tag}>`};
 
 /* section content */
 const gameItems=(L,cup)=>L.map((g,i)=>({cat:cup==="A"?"ma":"cf",k:g[1],t:g[0],d:g[2],pic:`<img src="photos/g${cup}${i}.jpg" alt="" loading="lazy" width="800" height="500">`,photo:true,href:cup==="A"?"#games":"#cfo"}));
